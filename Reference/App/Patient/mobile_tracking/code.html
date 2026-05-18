@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#004a75",
+              "primary-container": "#3c79ab",
+              "secondary": "#446464",
+              "primary": "#1c6090",
+              "on-primary-fixed": "#001d32",
+              "on-secondary": "#ffffff",
+              "on-secondary-container": "#4a6a6a",
+              "outline-variant": "#c1c7cd",
+              "secondary-fixed-dim": "#abcdcd",
+              "tertiary-fixed-dim": "#f2bd80",
+              "surface-container-low": "#f2f4f6",
+              "on-tertiary-fixed-variant": "#633f0d",
+              "secondary-fixed": "#c6e9e9",
+              "primary-fixed": "#cee5ff",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#41484d",
+              "on-primary-container": "#fdfcff",
+              "surface-dim": "#d8dadc",
+              "surface-tint": "#206393",
+              "error-container": "#ffdad6",
+              "tertiary-fixed": "#ffddb9",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#71787e",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e6e8ea",
+              "tertiary": "#7b5421",
+              "surface-bright": "#f7f9fb",
+              "background": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "inverse-on-surface": "#eff1f3",
+              "on-secondary-fixed-variant": "#2c4c4c",
+              "on-tertiary-container": "#fffbff",
+              "inverse-surface": "#2d3133",
+              "on-background": "#191c1e",
+              "on-secondary-fixed": "#002020",
+              "secondary-container": "#c6e9e9",
+              "on-tertiary-fixed": "#2b1700",
+              "primary-fixed-dim": "#96ccff",
+              "tertiary-container": "#976c37",
+              "inverse-primary": "#96ccff",
+              "on-surface": "#191c1e",
+              "surface-container": "#eceef0",
+              "surface": "#f7f9fb",
+              "surface-container-highest": "#e0e3e5",
+              "on-primary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .map-gradient-overlay {
+            background: linear-gradient(180deg, rgba(247, 249, 251, 0.9) 0%, rgba(247, 249, 251, 0) 20%, rgba(247, 249, 251, 0) 80%, rgba(247, 249, 251, 0.9) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased overflow-hidden">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_24px_24px_-12px_rgba(25,28,30,0.06)] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100/50 transition-colors rounded-full active:opacity-80 active:scale-95 duration-200">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline font-semibold tracking-tight text-slate-900 text-lg">Live Tracking</h1>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-blue-50/80 px-3 py-1 rounded-full flex items-center gap-2">
+<span class="w-2 h-2 bg-blue-600 rounded-full animate-pulse"></span>
+<span class="font-label text-xs font-bold text-blue-700 uppercase tracking-wider">Arriving in 8 min</span>
+</div>
+<span class="material-symbols-outlined text-blue-600" data-icon="notifications">notifications</span>
+</div>
+</header>
+<!-- Full Screen Map Container -->
+<main class="relative h-screen w-full">
+<div class="absolute inset-0 bg-surface-container">
+<img class="w-full h-full object-cover grayscale opacity-60" data-alt="Detailed minimalist city map with navigation route" data-location="London" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBh8ZdfNi7NiGUEDSl80cC2uJTc4W7Kdh0AkXpr_wlTOmsOSW2Vl5gxxg19k4hdlPEXy9oBv_FrOgK0KtmP6zsu4sOMLB8SIE_cRQiBAGkqB1FGK-HNL7cWw6bpz1yQVMM7BMxQhFO9sCrhQAe75YDtRDCCo7jYEAStgsIv38zPjEjeF1-QsytLZPxIFu2r7qfeOfbblCvXL1Ojy3KE6oTUmYRa1PRn3jQ83w834ltYycBxMjs15ktIlhZk_s2Cx4Eo-4LIYZJsV30"/>
+<div class="absolute inset-0 map-gradient-overlay pointer-events-none"></div>
+<!-- Map Markers -->
+<!-- Destination Marker -->
+<div class="absolute top-[40%] left-[45%] -translate-x-1/2 -translate-y-1/2">
+<div class="relative flex items-center justify-center">
+<div class="absolute w-12 h-12 bg-primary/20 rounded-full animate-ping"></div>
+<div class="relative bg-primary text-on-primary p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</div>
+</div>
+</div>
+<!-- Medic Marker -->
+<div class="absolute top-[60%] left-[55%] -translate-x-1/2 -translate-y-1/2 transition-all duration-1000">
+<div class="bg-white p-1 rounded-full shadow-xl border-2 border-primary transform rotate-45">
+<div class="bg-primary-container p-1 rounded-full text-white">
+<span class="material-symbols-outlined rotate-[-45deg]" data-icon="medical_services">medical_services</span>
+</div>
+</div>
+<div class="mt-2 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full shadow-sm border border-outline-variant/15 text-[10px] font-bold text-primary uppercase whitespace-nowrap">
+                    Dr. Aris Thorne
+                </div>
+</div>
+<!-- Simulated Path -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" preserveaspectratio="none">
+<path d="M 500 500 L 450 400" fill="transparent" opacity="0.4" stroke="#1c6090" stroke-dasharray="8 6" stroke-width="3"></path>
+</svg>
+</div>
+<!-- Sync Status Drawer -->
+<div class="fixed bottom-64 left-1/2 -translate-x-1/2 rounded-full px-6 py-2 bg-slate-900/90 backdrop-blur-md shadow-xl flex items-center justify-center gap-3 z-50 pointer-events-none">
+<div class="text-green-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]" data-icon="cloud_done">cloud_done</span>
+<span class="font-label text-xs font-bold text-white">Online</span>
+</div>
+</div>
+<!-- Medic Profile Card (Bottom Overlay) -->
+<section class="fixed bottom-0 left-0 w-full z-50 px-6 pb-10">
+<div class="max-w-xl mx-auto bg-white/70 backdrop-blur-2xl rounded-[2rem] p-6 shadow-[0_-8px_24px_rgba(25,28,30,0.04)]">
+<div class="flex flex-col gap-6">
+<!-- Top Info Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Dr. Aris Thorne" class="w-16 h-16 rounded-2xl object-cover shadow-sm" data-alt="Professional headshot of a male doctor in clinical attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtfMVEPuNRTbbU78VFjw8OZiPA93StN5ikh505q8mL3cowZzSjBku4Wr-Uc8JWuItJEYfsF_eiyzmgW0phj-gDKUsUoynk10_Rza65xbJKAuIcvK04V7Zf6dcv8p8n8gUW6iNTsbH5gVrsXPGOGk8eVRm6f377gKta0NQS-xNM_dgzj6VpeQyQ-WBmmpDgelsiTYKo7_BBbW_qMbdAvKdWftPd56zOuPDUYzvKcvU0wnepRudG_ANWyxQ0bOB4uuHI_X_1EylhdxE"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-4 h-4 border-2 border-white rounded-full"></div>
+</div>
+<div>
+<h2 class="font-headline text-xl font-bold text-on-surface">Dr. Aris Thorne</h2>
+<p class="font-body text-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span> • Specialized Urgent Care
+                                </p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-label text-[10px] uppercase tracking-widest text-outline">Vehicle</p>
+<p class="font-body text-sm font-bold text-on-surface">Sano-Unit 402</p>
+</div>
+</div>
+<!-- Divider via Background Shift -->
+<div class="h-px w-full bg-surface-container-high"></div>
+<!-- Action Row -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-2 py-4 px-6 bg-surface-container-low hover:bg-surface-container-high transition-colors rounded-xl text-on-surface font-bold text-sm">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
+                            Message
+                        </button>
+<button class="flex items-center justify-center gap-2 py-4 px-6 bg-primary hover:bg-primary-container transition-all active:scale-95 text-on-primary rounded-xl font-bold text-sm shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+                            Call Medic
+                        </button>
+</div>
+<!-- Status Details -->
+<div class="bg-surface-container-low/50 rounded-2xl p-4 flex items-start gap-4">
+<div class="p-2 bg-white rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="medical_information">medical_information</span>
+</div>
+<div class="flex-1">
+<p class="font-body text-xs text-on-surface-variant leading-relaxed">
+<span class="font-bold text-on-surface">Emergency Kit Prepared:</span> Full trauma and diagnostic suite on board. Dr. Thorne has reviewed your profile.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Navigation Shell (Suppressed as per Task Focus Rule for Tracking Screen) -->
+<!-- The BottomNavBar is excluded because this is a focused task/tracking screen -->
+</body></html>

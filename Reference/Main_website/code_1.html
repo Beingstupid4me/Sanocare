@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sano Care - Advanced Laser Surgery</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "primary-dark": "#1a6bb5",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2936",
+                        "text-main": "#0d141b",
+                        "text-secondary": "#4c739a",
+                        "accent": "#e0f2fe", 
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    backgroundImage: {
+                        'dna-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232b8cee' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .text-shadow-sm {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px -10px rgba(43, 140, 238, 0.1);
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 54, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased selection:bg-primary/30 relative overflow-x-hidden pb-20">
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-blue-50 to-transparent blur-3xl opacity-60 dark:from-blue-900/10"></div>
+<div class="absolute -bottom-[20%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-indigo-50 to-transparent blur-3xl opacity-60 dark:from-indigo-900/10"></div>
+<div class="absolute inset-0 bg-dna-pattern opacity-50 z-0"></div>
+</div>
+<aside class="fixed right-0 top-1/2 z-50 -translate-y-1/2 transform hidden lg:flex flex-col gap-3 p-3 bg-surface-light/80 backdrop-blur-md rounded-l-2xl shadow-xl border-y border-l border-white/50 dark:bg-surface-dark/80 dark:border-gray-700">
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Book Now</span>
+</button>
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">call</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Call Us</span>
+</button>
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">chat</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Chat</span>
+</button>
+</aside>
+<div class="fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-surface-dark border-t border-slate-200 dark:border-gray-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] px-6 py-4 lg:hidden">
+<div class="flex items-center justify-between max-w-[1400px] mx-auto gap-4">
+<div class="flex flex-col">
+<span class="text-xs font-bold text-text-secondary uppercase">Consultation</span>
+<span class="text-lg font-bold text-primary">Free</span>
+</div>
+<button class="flex-1 bg-primary text-white rounded-lg py-3 px-6 font-bold text-sm shadow-lg shadow-primary/30 active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span>Book Now</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="hidden lg:flex fixed bottom-0 left-0 right-0 z-40 bg-white/90 backdrop-blur-md dark:bg-surface-dark/90 border-t border-slate-200 dark:border-gray-800 shadow-[0_-4px_20px_rgba(0,0,0,0.05)] py-4 transition-transform translate-y-0">
+<div class="flex items-center justify-between max-w-[1400px] mx-auto w-full px-12">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="bg-green-100 dark:bg-green-900/30 p-2 rounded-full text-green-600 dark:text-green-400">
+<span class="material-symbols-outlined text-xl">check_circle</span>
+</div>
+<div>
+<span class="block text-sm font-bold text-text-main dark:text-white">USFDA Approved</span>
+<span class="block text-xs text-text-secondary">Gold standard tech</span>
+</div>
+</div>
+<div class="w-px h-8 bg-slate-200 dark:bg-gray-700"></div>
+<div class="flex items-center gap-3">
+<div class="bg-blue-100 dark:bg-blue-900/30 p-2 rounded-full text-blue-600 dark:text-blue-400">
+<span class="material-symbols-outlined text-xl">shield</span>
+</div>
+<div>
+<span class="block text-sm font-bold text-text-main dark:text-white">Insurance Accepted</span>
+<span class="block text-xs text-text-secondary">Cashless facilities</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="text-right">
+<p class="text-xs font-bold uppercase text-text-secondary">Have questions?</p>
+<p class="text-lg font-serif font-bold text-text-main dark:text-white">+1 (800) 999-SANO</p>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white rounded-xl py-3 px-8 font-bold text-sm shadow-lg shadow-primary/30 transition-all hover:scale-105 active:scale-95 flex items-center gap-2">
+                Book Free Consultation
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative z-10 flex h-auto min-h-screen w-full flex-col">
+<header class="sticky top-0 z-40 w-full bg-surface-light/80 backdrop-blur-md dark:bg-surface-dark/90 border-b border-slate-100 dark:border-gray-800">
+<div class="mx-auto flex h-24 max-w-[1400px] items-center justify-between px-6 lg:px-12">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-gradient-to-tr from-primary to-blue-400 text-white shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined" style="font-size: 22px;">local_hospital</span>
+</div>
+<h2 class="text-2xl font-serif font-bold tracking-tight text-text-main dark:text-white">Sano<span class="text-primary font-normal italic">Care</span></h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-end items-center gap-10">
+<div class="flex items-center gap-8">
+<a class="text-sm font-medium text-primary transition-colors dark:text-white relative group" href="#">
+                        Advanced Surgery
+                        <span class="absolute -bottom-1 left-0 w-full h-0.5 bg-primary transition-all"></span>
+</a>
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Doctors
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Clinics
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Insurance
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+</div>
+<button class="flex h-11 items-center justify-center rounded-full border border-primary text-primary px-6 text-sm font-bold hover:bg-primary hover:text-white transition-all duration-300 dark:border-white/20 dark:text-white dark:hover:bg-white dark:hover:text-primary">
+                    Portal Login
+                </button>
+</nav>
+<button class="md:hidden flex items-center justify-center text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col flex-1">
+<section class="relative pt-12 pb-12 lg:pt-20 lg:pb-24 overflow-hidden min-h-[85vh] flex items-center">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-cover bg-center opacity-10 dark:opacity-20 pointer-events-none" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArJ0YY_X_cPVp1BxrnmwtXtChQCfXxg1hLqmXH78z6oOoDViFbD2WJven9VPnwHVHdB7hdAzhs_rlysLm4-kJg5U9hp4mLhBcAf9UFY1ISRSaNjD0DejTlVY1DyWZXbTZ4EO6P5D5PHfzX6N0b1ITtbpXjpVwiNnPb5oakzV57zqsNzziqzcveGyVu7jvmdfN6-1RDaVveQ7yvm3ul1eJEwlWiDw9ug0JOQXdEY__8oME6FB_WuN7pO2ijqV73EkLzrW4wFR-wo9U"); filter: grayscale(100%);'></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background-light via-background-light/95 to-transparent dark:from-background-dark dark:via-background-dark/95"></div>
+</div>
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12 relative z-10 w-full">
+<div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+<div class="lg:col-span-7 flex flex-col gap-8 lg:pr-10">
+<div class="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-white/50 backdrop-blur-sm px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary shadow-sm">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                            Center of Excellence: Proctology
+                        </div>
+<h1 class="font-serif text-5xl font-medium leading-[1.1] tracking-tight text-text-main dark:text-white sm:text-6xl lg:text-7xl">
+                            Advanced Laser <br/>
+<span class="text-primary">Surgery.</span>
+</h1>
+<p class="text-lg leading-relaxed text-text-secondary dark:text-gray-400 max-w-xl font-light">
+                            Permanent relief from Piles, Fissures, and Fistulas. Experience our USFDA-approved minimally invasive laser treatments with faster recovery and minimal pain.
+                        </p>
+<div class="flex items-center gap-8 pt-4">
+<div class="flex flex-col">
+<span class="text-3xl font-bold text-text-main dark:text-white">50k+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-text-secondary">Surgeries</span>
+</div>
+<div class="h-10 w-px bg-slate-200 dark:bg-gray-700"></div>
+<div class="flex flex-col">
+<span class="text-3xl font-bold text-text-main dark:text-white">15+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-text-secondary">Yrs Exp.</span>
+</div>
+<div class="h-10 w-px bg-slate-200 dark:bg-gray-700"></div>
+<div class="flex flex-col">
+<span class="text-3xl font-bold text-text-main dark:text-white">24hr</span>
+<span class="text-xs font-bold uppercase tracking-wider text-text-secondary">Discharge</span>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-3">
+<span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-primary text-xs font-bold rounded-md border border-blue-100 dark:border-blue-800">Painless</span>
+<span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-primary text-xs font-bold rounded-md border border-blue-100 dark:border-blue-800">Bloodless</span>
+<span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-primary text-xs font-bold rounded-md border border-blue-100 dark:border-blue-800">No Stitches</span>
+<span class="px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-primary text-xs font-bold rounded-md border border-blue-100 dark:border-blue-800">No Scars</span>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="glass-panel rounded-3xl p-8 relative z-20">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-2xl font-serif font-bold text-text-main dark:text-white">Book Laser Consultation</h3>
+<p class="text-sm text-text-secondary dark:text-gray-400 mt-1">Speak to a specialist today.</p>
+</div>
+<span class="material-symbols-outlined text-green-500 bg-green-50 p-1 rounded-full dark:bg-green-900/20">verified_user</span>
+</div>
+<form class="space-y-5">
+<div class="space-y-1.5">
+<label class="text-xs font-bold uppercase tracking-wider text-text-secondary ml-1">Patient Name</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">person</span>
+<input class="w-full rounded-xl border-slate-200 bg-white/50 pl-11 py-3 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-dark/50 dark:text-white transition-all hover:bg-white dark:hover:bg-surface-dark" placeholder="Enter Full Name" type="text"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold uppercase tracking-wider text-text-secondary ml-1">Mobile Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">call</span>
+<input class="w-full rounded-xl border-slate-200 bg-white/50 pl-11 py-3 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-dark/50 dark:text-white transition-all hover:bg-white dark:hover:bg-surface-dark" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-bold uppercase tracking-wider text-text-secondary ml-1">Select Ailment</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg">medical_services</span>
+<select class="w-full rounded-xl border-slate-200 bg-white/50 pl-11 py-3 text-sm focus:border-primary focus:ring-primary dark:border-gray-700 dark:bg-surface-dark/50 dark:text-white transition-all hover:bg-white dark:hover:bg-surface-dark appearance-none">
+<option>Piles (Hemorrhoids)</option>
+<option>Fissure</option>
+<option>Fistula</option>
+<option>Pilonidal Sinus</option>
+<option>Other / Not Sure</option>
+</select>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+</div>
+</div>
+<button class="w-full rounded-xl bg-primary py-4 text-sm font-bold text-white shadow-lg shadow-blue-500/30 hover:bg-primary-dark hover:shadow-blue-500/50 transition-all transform active:scale-[0.98] flex items-center justify-center gap-2 mt-4" type="button">
+                                    Book Free Appointment
+                                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+<p class="text-center text-xs text-text-secondary flex items-center justify-center gap-1 mt-2">
+<span class="material-symbols-outlined text-xs">lock</span>
+                                    100% Private &amp; Confidential
+                                </p>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-20 bg-text-main text-white dark:bg-surface-dark overflow-hidden">
+<div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 32px 32px;"></div>
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12 relative z-10">
+<div class="grid lg:grid-cols-4 gap-12 items-start pt-4">
+<div class="lg:col-span-1">
+<h2 class="font-serif text-3xl font-bold mb-4">Treatment <br/><span class="text-primary italic">Effectiveness</span></h2>
+<p class="text-white/60 text-sm leading-relaxed">Laser surgery offers significantly better outcomes compared to traditional open surgery methods.</p>
+</div>
+<div class="lg:col-span-3 grid sm:grid-cols-3 gap-8">
+<div class="group">
+<div class="flex items-baseline gap-1">
+<span class="font-serif text-5xl lg:text-6xl font-medium">99</span>
+<span class="text-2xl text-primary">%</span>
+</div>
+<p class="mt-2 font-medium text-lg border-l-2 border-primary/50 pl-3">Success Rate</p>
+<p class="mt-2 text-sm text-white/50 pl-3.5">Minimal chance of recurrence</p>
+</div>
+<div class="group">
+<div class="flex items-baseline gap-1">
+<span class="font-serif text-5xl lg:text-6xl font-medium">45</span>
+<span class="text-2xl text-primary">min</span>
+</div>
+<p class="mt-2 font-medium text-lg border-l-2 border-primary/50 pl-3">Procedure Time</p>
+<p class="mt-2 text-sm text-white/50 pl-3.5">Walk-in, walk-out same day</p>
+</div>
+<div class="group">
+<div class="flex items-baseline gap-1">
+<span class="font-serif text-5xl lg:text-6xl font-medium">2</span>
+<span class="text-2xl text-primary">days</span>
+</div>
+<p class="mt-2 font-medium text-lg border-l-2 border-primary/50 pl-3">Back to Work</p>
+<p class="mt-2 text-sm text-white/50 pl-3.5">Resume normal life quickly</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-28 lg:py-36 relative">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-3 block">Why Choose Sano Care for Surgery</span>
+<h2 class="font-serif text-4xl lg:text-5xl font-medium text-text-main dark:text-white">The Sano Advantage</h2>
+</div>
+<a class="group flex items-center gap-2 pb-1 border-b border-text-main dark:border-white text-text-main dark:text-white font-medium hover:text-primary hover:border-primary transition-colors" href="#">
+                        Learn about our doctors
+                        <span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_right_alt</span>
+</a>
+</div>
+<div class="grid md:grid-cols-3 gap-10">
+<div class="group relative p-10 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-gray-800 hover:shadow-xl transition-all duration-300">
+<div class="size-16 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">award_star</span>
+</div>
+<h3 class="font-serif text-2xl font-bold mb-4 text-text-main dark:text-white">Expert Proctologists</h3>
+<p class="text-text-secondary dark:text-gray-400 leading-relaxed mb-6">Surgery performed by super-specialists with 10+ years of experience in laser treatments.</p>
+<ul class="space-y-3 text-sm text-text-secondary dark:text-gray-500">
+<li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-primary"></span>Highly Qualified Surgeons</li>
+<li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-primary"></span>Personalized Care</li>
+</ul>
+</div>
+<div class="group relative p-10 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-gray-800 hover:shadow-xl transition-all duration-300">
+<div class="size-16 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">medical_services</span>
+</div>
+<h3 class="font-serif text-2xl font-bold mb-4 text-text-main dark:text-white">Advanced Technology</h3>
+<p class="text-text-secondary dark:text-gray-400 leading-relaxed mb-6">We use the latest USFDA approved laser devices ensuring maximum precision and safety.</p>
+<ul class="space-y-3 text-sm text-text-secondary dark:text-gray-500">
+<li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-primary"></span>Radial Laser Fiber</li>
+<li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-primary"></span>German Engineered</li>
+</ul>
+</div>
+<div class="group relative p-10 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-gray-800 hover:shadow-xl transition-all duration-300">
+<div class="size-16 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">description</span>
+</div>
+<h3 class="font-serif text-2xl font-bold mb-4 text-text-main dark:text-white">Seamless Insurance</h3>
+<p class="text-text-secondary dark:text-gray-400 leading-relaxed mb-6">Our dedicated team handles all paperwork for you. We accept all major insurance providers.</p>
+<ul class="space-y-3 text-sm text-text-secondary dark:text-gray-500">
+<li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-primary"></span>Cashless Facility</li>
+<li class="flex items-center gap-3"><span class="size-1.5 rounded-full bg-primary"></span>Paperless Processing</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="py-28 bg-surface-light dark:bg-surface-dark relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent dark:via-gray-700"></div>
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="text-center mb-20">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-3 block">Modern Treatment</span>
+<h2 class="font-serif text-4xl lg:text-5xl font-medium text-text-main dark:text-white">Benefits of Minimally Invasive Procedures</h2>
+<p class="mt-4 text-text-secondary dark:text-gray-400 max-w-2xl mx-auto text-lg font-light">Why millions of patients prefer laser surgery over traditional methods.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+<div class="flex gap-6 items-start">
+<div class="flex-shrink-0 size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">content_cut</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-serif mb-2 text-text-main dark:text-white">No Cuts or Incisions</h4>
+<p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">The procedure is performed through natural openings or pin-hole entries, eliminating the need for large surgical cuts.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="flex-shrink-0 size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">healing</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-serif mb-2 text-text-main dark:text-white">Minimal Pain</h4>
+<p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">Laser energy seals nerve endings instantly, resulting in significantly less post-operative pain and discomfort.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="flex-shrink-0 size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">timer</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-serif mb-2 text-text-main dark:text-white">24-Hour Discharge</h4>
+<p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">Most procedures are daycare surgeries. You can go home the same day and sleep in your own bed.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="flex-shrink-0 size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">bloodtype</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-serif mb-2 text-text-main dark:text-white">Negligible Bleeding</h4>
+<p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">Laser coagulates blood vessels during the procedure, making it practically bloodless and safer.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="flex-shrink-0 size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">verified</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-serif mb-2 text-text-main dark:text-white">High Success Rate</h4>
+<p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">Advanced targeting ensures the problem is treated at the root, minimizing chances of recurrence.</p>
+</div>
+</div>
+<div class="flex gap-6 items-start">
+<div class="flex-shrink-0 size-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">clean_hands</span>
+</div>
+<div>
+<h4 class="text-xl font-bold font-serif mb-2 text-text-main dark:text-white">Lower Risk of Infection</h4>
+<p class="text-text-secondary dark:text-gray-400 text-sm leading-relaxed">With no open wounds and a sterile laser process, the risk of post-surgical infection is drastically reduced.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 relative bg-background-light dark:bg-background-dark">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="flex items-end justify-between pb-12">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-3 block">Real Stories</span>
+<h2 class="font-serif text-4xl font-medium text-text-main dark:text-white">Patient Testimonials</h2>
+</div>
+<div class="hidden sm:flex gap-3">
+<button class="flex size-12 items-center justify-center rounded-full border border-slate-200 bg-white text-text-main hover:border-primary hover:text-primary transition-colors dark:border-gray-700 dark:bg-surface-dark dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="flex size-12 items-center justify-center rounded-full border border-slate-200 bg-white text-text-main hover:border-primary hover:text-primary transition-colors dark:border-gray-700 dark:bg-surface-dark dark:text-white">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="group bg-white dark:bg-surface-dark p-8 rounded-2xl border border-slate-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all">
+<div class="flex items-center gap-1 text-yellow-400 mb-6">
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+</div>
+<p class="text-text-main dark:text-white text-lg font-medium leading-relaxed mb-6">
+                            "I suffered from piles for 5 years. The laser surgery at Sano Care was a miracle. I was discharged the same evening and joined work in 2 days."
+                        </p>
+<div class="flex items-center gap-4">
+<img alt="Patient" class="size-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv7Ec7d9eINKcZ3RUMIsXNW4bN5fL_owZNlq7xolX2ieE-SWId5_ztXX-IyVpbFl6gHzHgVkboKKbZp-5WhHRaW8CsI5RG4NF2Ju_QyerlTxIwFnu5tFL6uQyE1NHfbG_Qb29_whO8hjes2q8k3E7V7-nRA7MhZ2AAAmpas9IpesJozz0qEYyfHlk_ZAi5BbONmXQC2oz5mvOW_ztaZspv_HBirGwqhyYi3ZhnmTMx8ijpC0JHPq3s_xYriM8qMgHb8BCmOFJc5DY"/>
+<div>
+<h4 class="font-bold text-text-main dark:text-white text-sm">Sarah Mitchell</h4>
+<span class="text-xs text-text-secondary block">Treated for Piles</span>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-surface-dark p-8 rounded-2xl border border-slate-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all">
+<div class="flex items-center gap-1 text-yellow-400 mb-6">
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+</div>
+<p class="text-text-main dark:text-white text-lg font-medium leading-relaxed mb-6">
+                            "The entire process was so smooth. The insurance team handled everything, and the doctor explained the laser procedure clearly. Highly recommended!"
+                        </p>
+<div class="flex items-center gap-4">
+<img alt="Patient" class="size-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxEqKzeMb7jjuGeK6jt2EbVDF_Yf_nh38D26QBkz849iM8iRlwGkR8SBtj0zZApmSF2-cjGaQD6nW_JJfz4815IGsvhPZHer5j3o52WIQPGyajuHhtHSDtGSFXaXa4aYrVdNy0y2aYX-lYBF-E0xlIPojihQA24pGQK53PH5R3WS3--6J8bnPBd-42lE9-PcLRpLEZmx-JnNu4oOHlQDMtc-gB3ucQGOS-wEW_KXi5DGqmL77WtlXftrllL9JfDdVY5wbgrFk1Z58"/>
+<div>
+<h4 class="font-bold text-text-main dark:text-white text-sm">James Chen</h4>
+<span class="text-xs text-text-secondary block">Treated for Fistula</span>
+</div>
+</div>
+</div>
+<div class="group bg-white dark:bg-surface-dark p-8 rounded-2xl border border-slate-100 dark:border-gray-800 shadow-sm hover:shadow-lg transition-all hidden lg:block">
+<div class="flex items-center gap-1 text-yellow-400 mb-6">
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+<span class="material-symbols-outlined text-lg fill-current">star</span>
+</div>
+<p class="text-text-main dark:text-white text-lg font-medium leading-relaxed mb-6">
+                            "I was scared of surgery, but laser treatment was painless. The staff at Sano Care made me feel very comfortable throughout my stay."
+                        </p>
+<div class="flex items-center gap-4">
+<div class="size-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xl">R</div>
+<div>
+<h4 class="font-bold text-text-main dark:text-white text-sm">Robert Fox</h4>
+<span class="text-xs text-text-secondary block">Treated for Fissure</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="border-t border-slate-200 bg-white/50 py-16 dark:border-gray-800 dark:bg-background-dark/50">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<p class="mb-10 text-center text-xs font-bold uppercase tracking-widest text-text-secondary/70">Certified Excellence in Proctology</p>
+<div class="flex flex-wrap items-center justify-center gap-12 opacity-50 grayscale transition-opacity hover:opacity-100 lg:gap-24">
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">local_pharmacy</span>
+<span class="font-bold text-xl font-serif">MediCert</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">health_and_safety</span>
+<span class="font-bold text-xl font-serif">SafeCare</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">emergency</span>
+<span class="font-bold text-xl font-serif">GlobalHealth</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">award_star</span>
+<span class="font-bold text-xl font-serif">TopHospital</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-light border-t border-slate-200 pt-20 pb-32 lg:pb-28 dark:bg-surface-dark dark:border-gray-800 relative z-10">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">local_hospital</span>
+<span class="text-xl font-serif font-bold text-text-main dark:text-white">Sano<span class="italic font-normal">Care</span></span>
+</div>
+<p class="text-sm leading-relaxed text-text-secondary dark:text-gray-400">
+                        Providing world-class healthcare with a personal touch. We believe in a future where health is accessible, personalized, and proactive.
+                    </p>
+<div class="flex gap-4">
+<a class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-text-secondary hover:bg-primary hover:text-white transition-all dark:bg-white/5 dark:text-gray-400" href="#"><span class="material-symbols-outlined text-lg">social_leaderboard</span></a>
+<a class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-text-secondary hover:bg-primary hover:text-white transition-all dark:bg-white/5 dark:text-gray-400" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+<a class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-text-secondary hover:bg-primary hover:text-white transition-all dark:bg-white/5 dark:text-gray-400" href="#"><span class="material-symbols-outlined text-lg">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="mb-6 text-sm font-bold uppercase tracking-widest text-text-main dark:text-white">Specialties</h4>
+<ul class="flex flex-col gap-3 text-sm text-text-secondary dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Laser Proctology</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Laparoscopic Surgery</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Vascular Surgery</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Urology</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Gynecology</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-6 text-sm font-bold uppercase tracking-widest text-text-main dark:text-white">Patient Resources</h4>
+<ul class="flex flex-col gap-3 text-sm text-text-secondary dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Cost Estimates</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Book Appointment</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Insurance List</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Second Opinion</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-6 text-sm font-bold uppercase tracking-widest text-text-main dark:text-white">Get in Touch</h4>
+<ul class="flex flex-col gap-4 text-sm text-text-secondary dark:text-gray-400">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<span>123 Medical Plaza, <br/>Healthcare District, NY 10001</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+<span>+1 (800) 999-SANO</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">email</span>
+<span>surgery@sanocare.com</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-20 flex flex-col items-center justify-between gap-6 border-t border-slate-100 pt-8 text-sm text-text-secondary dark:border-gray-800 dark:text-gray-500 md:flex-row">
+<p>© 2024 Sano Care. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>

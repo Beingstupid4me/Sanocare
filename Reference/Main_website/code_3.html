@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sano Care - Excellence in Care</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "primary-dark": "#1a6bb5",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#101922",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e2936",
+                        "text-main": "#0d141b",
+                        "text-secondary": "#4c739a",
+                        "accent": "#e0f2fe", 
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    backgroundImage: {
+                        'dna-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232b8cee' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                        'medical-hero': "url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2906&auto=format&fit=crop')",
+                    }
+                },
+            },
+        }
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .text-shadow-sm {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-main antialiased selection:bg-primary/30 relative overflow-x-hidden">
+<div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+<div class="absolute -top-[20%] -right-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-blue-50 to-transparent blur-3xl opacity-60 dark:from-blue-900/10"></div>
+<div class="absolute -bottom-[20%] -left-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tr from-indigo-50 to-transparent blur-3xl opacity-60 dark:from-indigo-900/10"></div>
+<div class="absolute inset-0 bg-dna-pattern opacity-50 z-0"></div>
+</div>
+<aside class="fixed right-0 top-1/2 z-50 -translate-y-1/2 transform hidden lg:flex flex-col gap-3 p-3 bg-surface-light/80 backdrop-blur-md rounded-l-2xl shadow-xl border-y border-l border-white/50 dark:bg-surface-dark/80 dark:border-gray-700">
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">calendar_month</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Book Now</span>
+</button>
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">call</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Call Us</span>
+</button>
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">chat</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Chat</span>
+</button>
+<div class="h-px w-8 bg-slate-200 dark:bg-gray-700 mx-auto"></div>
+<button class="group relative flex flex-col items-center justify-center p-2 rounded-xl hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-primary text-2xl group-hover:scale-110 transition-transform">account_circle</span>
+<span class="absolute right-full mr-4 px-2 py-1 bg-text-main text-white text-xs rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Portal</span>
+</button>
+</aside>
+<div class="relative z-10 flex h-auto min-h-screen w-full flex-col">
+<header class="sticky top-0 z-40 w-full bg-surface-light/95 backdrop-blur-md dark:bg-surface-dark/95 border-b border-slate-100 dark:border-gray-800">
+<div class="mx-auto flex h-24 max-w-[1400px] items-center justify-between px-6 lg:px-12">
+<div class="flex items-center gap-3">
+<div class="flex size-10 items-center justify-center rounded-full bg-gradient-to-tr from-primary to-blue-400 text-white shadow-lg shadow-blue-500/20">
+<span class="material-symbols-outlined" style="font-size: 22px;">local_hospital</span>
+</div>
+<h2 class="text-2xl font-serif font-bold tracking-tight text-text-main dark:text-white">Sano<span class="text-primary font-normal italic">Care</span></h2>
+</div>
+<nav class="hidden md:flex flex-1 justify-end items-center gap-10">
+<div class="flex items-center gap-8">
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Services
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Specialists
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Research
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+<a class="text-sm font-medium text-text-main hover:text-primary transition-colors dark:text-gray-300 relative group" href="#">
+                        Contact
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all group-hover:w-full"></span>
+</a>
+</div>
+<button class="flex h-11 items-center justify-center rounded-full border border-primary text-primary px-6 text-sm font-bold hover:bg-primary hover:text-white transition-all duration-300 dark:border-white/20 dark:text-white dark:hover:bg-white dark:hover:text-primary">
+                    Patient Portal
+                </button>
+</nav>
+<button class="md:hidden flex items-center justify-center text-text-main dark:text-white">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="flex flex-col flex-1">
+<section class="relative lg:h-[800px] flex items-center overflow-hidden bg-background-light dark:bg-background-dark">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-medical-hero bg-cover bg-center"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-transparent dark:from-background-dark/95 dark:via-background-dark/80 dark:to-background-dark/30"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-white dark:to-background-dark/50"></div>
+</div>
+<div class="mx-auto max-w-[1400px] w-full px-6 lg:px-12 relative z-10 pt-10 pb-16 lg:py-0">
+<div class="grid lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7 flex flex-col justify-center gap-6 lg:pr-10 z-20">
+<div class="inline-flex w-fit items-center gap-2 rounded-full border border-primary/20 bg-white/70 backdrop-blur-sm px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-primary shadow-sm">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+                            Accepting New Patients
+                        </div>
+<h1 class="font-serif text-5xl font-bold leading-[1.1] tracking-tight text-text-main dark:text-white sm:text-6xl lg:text-7xl">
+                            Sano Care <br/>
+<span class="italic text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-indigo-500 font-light">Wellness Redefined</span>
+</h1>
+<p class="text-lg leading-relaxed text-text-secondary/80 dark:text-gray-300 max-w-xl font-medium">
+                            Experience a seamless journey from consultation to recovery. We simplify healthcare with expert doctors and modern clinics near you.
+                        </p>
+<div class="flex flex-wrap items-center gap-8 mt-4">
+<div class="flex -space-x-4">
+<img alt="Patient" class="w-10 h-10 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBErMxjvI3A5G2XLZTLSsMN7TAFqSML3nlKSDfux62AZ8q-P7-Fb_PIGAI-YOxHRuDVfg_vWbCFyptOO_UAuLh7QE0DQE9cn9a7bNbTb5VJYXA8Qcu0D3g1rbNNfcq0vP-fP4u98fSNuv4-rpy07HYQJs0DbF4TyzDN-CnCPDuAaIOMq3QNZIohCICSx--cv2SFJZ5rjd3d3EUvhiVqBgpJsgyuLFyHRIvQyUepEAOzRRJhUq8OOw7gVGrsWHNY0QEHFs7Cm_hg5u4"/>
+<img alt="Patient" class="w-10 h-10 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8ga2mpkWDBlu-gPA1WFrDzpk8QkpAd4sbDyrAx2ilriq5X8sMi7jtWD8o03tfbvgygE4sqI0_jsugKGZCR0gJ1FQV6yiBa4jRaImOZowPz4lVv0TnwINr9FW6yZbXkPMTqkwTjYclDAsj7Zt4gIkBmSAJii-HPXssY8xSOq1kI-bW03b7Zzb2S-ywo0m_UAPhH1B-kIRUUfulzkaMck8HwzpD4qjt-zSLvZRJFazOLMkMGZV6DCaqGuhvawwSJrvdcBjK-Glgqh8"/>
+<img alt="Patient" class="w-10 h-10 rounded-full border-2 border-white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkVI4Wi_x925i-_YQignLXfHEbIRzAJs8-P2vO8ZjJ2wceEQ21WV2VmdkP8h-XZtQUTPKq0RsitSWQYVpSQLCACXoFPIDG0LEvAVQZNvxCN34MtpkfcvKlXqj54sGRmy0gQ8869G09JvH18IvWaM8lfkmA_r7mms_nD-3RoY2wEHs1Tcfc8ugPDGDO3kHm6xiexp5AAhoQVvQ7y7XUnp6ASdSJ41sAUpsBqcwapima827zPGiKpqgoLmaJusUCzx6My7tbhTsRs5I"/>
+<div class="w-10 h-10 rounded-full border-2 border-white bg-primary text-white flex items-center justify-center text-xs font-bold">+2k</div>
+</div>
+<div class="text-sm font-semibold text-text-main dark:text-white">
+<div class="flex text-yellow-500 mb-0.5">
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+                                Trusted by families
+                            </div>
+</div>
+</div>
+<div class="lg:col-span-5 relative flex justify-end">
+<div class="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8 border border-slate-100 relative z-20 dark:bg-surface-dark dark:border-gray-700">
+<div class="absolute top-4 right-4 text-green-500 bg-green-50 p-1 rounded-full dark:bg-green-900/20">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+</div>
+<h3 class="text-2xl font-bold text-text-main dark:text-white mb-1">Book Consultation</h3>
+<p class="text-sm text-text-secondary mb-6">First consultation is free*</p>
+<form class="space-y-4">
+<div>
+<label class="block text-xs font-bold text-text-secondary uppercase mb-1.5 ml-1">Patient Name</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined text-lg">person</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none text-sm dark:bg-gray-800 dark:border-gray-700 dark:text-white" placeholder="Enter Full Name" type="text"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-text-secondary uppercase mb-1.5 ml-1">Phone Number</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined text-lg">call</span>
+<input class="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none text-sm dark:bg-gray-800 dark:border-gray-700 dark:text-white" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-text-secondary uppercase mb-1.5 ml-1">Select Specialty</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined text-lg">medical_services</span>
+<select class="w-full pl-10 pr-8 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all outline-none text-sm appearance-none cursor-pointer dark:bg-gray-800 dark:border-gray-700 dark:text-white">
+<option>General Medicine</option>
+<option>Cardiology</option>
+<option>Pediatrics</option>
+<option>Neurology</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined pointer-events-none">expand_more</span>
+</div>
+</div>
+<button class="w-full mt-2 bg-primary hover:bg-primary-dark text-white font-bold py-3.5 rounded-xl shadow-lg shadow-blue-500/20 transition-all hover:shadow-blue-500/40 active:scale-[0.98]" type="button">
+                                        Book Now
+                                    </button>
+<div class="text-center mt-4 flex items-center justify-center gap-1 text-xs text-gray-400">
+<span class="material-symbols-outlined text-sm">lock</span>
+                                    Your personal information is 100% safe
+                                </div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="relative py-12 bg-surface-light border-b border-slate-100 dark:bg-surface-dark dark:border-gray-800">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-slate-100 dark:divide-gray-800">
+<div class="text-center px-4">
+<div class="text-3xl font-serif font-bold text-text-main dark:text-white">98<span class="text-primary text-xl">%</span></div>
+<div class="text-xs uppercase tracking-wider text-text-secondary mt-1 font-bold">Satisfaction Rate</div>
+</div>
+<div class="text-center px-4">
+<div class="text-3xl font-serif font-bold text-text-main dark:text-white">15<span class="text-primary text-xl">k+</span></div>
+<div class="text-xs uppercase tracking-wider text-text-secondary mt-1 font-bold">Lives Touched</div>
+</div>
+<div class="text-center px-4">
+<div class="text-3xl font-serif font-bold text-text-main dark:text-white">50<span class="text-primary text-xl">+</span></div>
+<div class="text-xs uppercase tracking-wider text-text-secondary mt-1 font-bold">Specialists</div>
+</div>
+<div class="text-center px-4 border-r-0">
+<div class="text-3xl font-serif font-bold text-text-main dark:text-white">12<span class="text-primary text-xl">min</span></div>
+<div class="text-xs uppercase tracking-wider text-text-secondary mt-1 font-bold">Avg Wait Time</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 lg:py-32 relative">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Why Choose Sano Care</span>
+<h2 class="font-serif text-4xl lg:text-5xl font-medium text-text-main dark:text-white">Integrated Care Model</h2>
+</div>
+<a class="group flex items-center gap-2 pb-1 border-b border-text-main dark:border-white text-text-main dark:text-white font-medium hover:text-primary hover:border-primary transition-colors" href="#">
+                        Explore our philosophy
+                        <span class="material-symbols-outlined text-lg transition-transform group-hover:translate-x-1">arrow_right_alt</span>
+</a>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="group relative p-8 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-gray-800 hover:shadow-xl transition-all duration-300">
+<div class="size-14 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">shield_person</span>
+</div>
+<h3 class="font-serif text-2xl font-bold mb-3 text-text-main dark:text-white">Patient-First</h3>
+<p class="text-text-secondary dark:text-gray-400 leading-relaxed mb-6">We prioritize your comfort and understanding, ensuring every question is answered with patience.</p>
+<ul class="space-y-2 text-sm text-text-secondary dark:text-gray-500">
+<li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary"></span>Extended consultation times</li>
+<li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary"></span>Personalized care plans</li>
+</ul>
+</div>
+<div class="group relative p-8 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-gray-800 hover:shadow-xl transition-all duration-300">
+<div class="size-14 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">biotech</span>
+</div>
+<h3 class="font-serif text-2xl font-bold mb-3 text-text-main dark:text-white">Advanced Tech</h3>
+<p class="text-text-secondary dark:text-gray-400 leading-relaxed mb-6">Our facilities are equipped with the latest diagnostic machinery for faster, more accurate results.</p>
+<ul class="space-y-2 text-sm text-text-secondary dark:text-gray-500">
+<li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary"></span>In-house laboratory</li>
+<li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary"></span>Digital health integration</li>
+</ul>
+</div>
+<div class="group relative p-8 bg-white dark:bg-surface-dark rounded-2xl shadow-sm border border-slate-100 dark:border-gray-800 hover:shadow-xl transition-all duration-300">
+<div class="size-14 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-3xl">schedule</span>
+</div>
+<h3 class="font-serif text-2xl font-bold mb-3 text-text-main dark:text-white">24/7 Access</h3>
+<p class="text-text-secondary dark:text-gray-400 leading-relaxed mb-6">Healthcare doesn't stop at 5 PM. Our team is available round-the-clock for your urgent needs.</p>
+<ul class="space-y-2 text-sm text-text-secondary dark:text-gray-500">
+<li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary"></span>Telemedicine support</li>
+<li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-primary"></span>Urgent care facilities</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 bg-surface-light dark:bg-surface-dark relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent dark:via-gray-700"></div>
+<div class="mx-auto max-w-[1200px] px-6 lg:px-12">
+<div class="text-center mb-16">
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">The Process</span>
+<h2 class="font-serif text-4xl lg:text-5xl font-medium text-text-main dark:text-white">Your Patient Journey</h2>
+<p class="mt-4 text-text-secondary dark:text-gray-400 max-w-2xl mx-auto">From the moment you walk in, every step is designed for clarity, comfort, and recovery.</p>
+</div>
+<div class="relative">
+<div class="absolute left-4 lg:left-1/2 top-0 bottom-0 w-0.5 bg-slate-200 dark:bg-gray-700 lg:-translate-x-1/2"></div>
+<div class="space-y-12 lg:space-y-24">
+<div class="relative flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
+<div class="lg:w-1/2 lg:text-right order-2 lg:order-1 pl-12 lg:pl-0">
+<h3 class="font-serif text-2xl font-bold text-text-main dark:text-white">Initial Consultation</h3>
+<p class="mt-2 text-text-secondary dark:text-gray-400">A comprehensive 45-minute session to discuss your history, symptoms, and health goals with a specialist.</p>
+</div>
+<div class="absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-0 lg:top-1/2 lg:-translate-y-1/2 z-10">
+<div class="size-9 rounded-full bg-primary border-4 border-white dark:border-surface-dark shadow-lg flex items-center justify-center text-white text-sm font-bold">1</div>
+</div>
+<div class="lg:w-1/2 order-3 lg:order-2 pl-12 lg:pl-0">
+<div class="relative h-48 w-full rounded-2xl bg-cover bg-center shadow-md overflow-hidden group" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCN4PBAp32PIF84ymnS-sl5Lst8JflK_vH20GymlsC-QaLGHF36djlUNxkngOqVjyzJLEp4mymhCTJMn0yapPucLQtuE_xE2kIqzip3LMyUP9LnmxR1wwZhhiWbMdJffugnOF5wc93V7UgYV7jOxRvYMCFQHC6he-w_yot6sNpyxmc33pf4s6mIue1fbmEfGbByPLlEb4wp-GZQ8GWY4-J14SrACmRf0H1zbNS7Ggvi7cn21a_7GsXEWmGxAOabyHqohdwJBx11nzo");'>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+</div>
+</div>
+</div>
+<div class="relative flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
+<div class="lg:w-1/2 order-3 lg:order-1 pl-12 lg:pl-0">
+<div class="relative h-48 w-full rounded-2xl bg-cover bg-center shadow-md overflow-hidden group" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCNic0ffqpOoD9ondck24BYfU0ij3IMCM-2aML6d_tn1yYeTfBm542edH8GvDXBdFB_pOij8vokiY7XfNw-B_O5eVt0Lmj3Nf04EPYA4v_Q7bJHXny6sZDLm6Re0O5mg8x4-7Vn9edwieZs2o0TfK2z9CUHoIxNYcmJa4gBl9XTwJMGrnkhmFRsF-S7Ar3_gP-wpvK1WfnbVVkd1lv3x8JWhM1-0cCja756675tYn5K4ioEH5u-C_pym5-dZpHHj8dAi3NfsSa3DXI");'>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+</div>
+</div>
+<div class="absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-0 lg:top-1/2 lg:-translate-y-1/2 z-10">
+<div class="size-9 rounded-full bg-white border-4 border-slate-200 dark:border-gray-600 shadow-lg flex items-center justify-center text-text-main text-sm font-bold">2</div>
+</div>
+<div class="lg:w-1/2 lg:text-left order-2 lg:order-2 pl-12 lg:pl-0">
+<h3 class="font-serif text-2xl font-bold text-text-main dark:text-white">Diagnostic Deep Dive</h3>
+<p class="mt-2 text-text-secondary dark:text-gray-400">Utilizing our on-site advanced imaging and lab tech to get a precise picture of your health status.</p>
+</div>
+</div>
+<div class="relative flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-16">
+<div class="lg:w-1/2 lg:text-right order-2 lg:order-1 pl-12 lg:pl-0">
+<h3 class="font-serif text-2xl font-bold text-text-main dark:text-white">Tailored Treatment Plan</h3>
+<p class="mt-2 text-text-secondary dark:text-gray-400">You receive a customized roadmap for recovery or maintenance, integrating medication, lifestyle, and therapy.</p>
+</div>
+<div class="absolute left-0 lg:left-1/2 lg:-translate-x-1/2 top-0 lg:top-1/2 lg:-translate-y-1/2 z-10">
+<div class="size-9 rounded-full bg-white border-4 border-slate-200 dark:border-gray-600 shadow-lg flex items-center justify-center text-text-main text-sm font-bold">3</div>
+</div>
+<div class="lg:w-1/2 order-3 lg:order-2 pl-12 lg:pl-0">
+<div class="relative h-48 w-full rounded-2xl bg-cover bg-center shadow-md overflow-hidden group" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArJ0YY_X_cPVp1BxrnmwtXtChQCfXxg1hLqmXH78z6oOoDViFbD2WJven9VPnwHVHdB7hdAzhs_rlysLm4-kJg5U9hp4mLhBcAf9UFY1ISRSaNjD0DejTlVY1DyWZXbTZ4EO6P5D5PHfzX6N0b1ITtbpXjpVwiNnPb5oakzV57zqsNzziqzcveGyVu7jvmdfN6-1RDaVveQ7yvm3ul1eJEwlWiDw9ug0JOQXdEY__8oME6FB_WuN7pO2ijqV73EkLzrW4wFR-wo9U");'>
+<div class="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-24 relative">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="flex items-end justify-between pb-12">
+<div>
+<h2 class="font-serif text-4xl font-medium text-text-main dark:text-white">Medical Insights</h2>
+</div>
+<div class="hidden sm:flex gap-3">
+<button class="flex size-12 items-center justify-center rounded-full border border-slate-200 bg-white text-text-main hover:border-primary hover:text-primary transition-colors dark:border-gray-700 dark:bg-surface-dark dark:text-white">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="flex size-12 items-center justify-center rounded-full border border-slate-200 bg-white text-text-main hover:border-primary hover:text-primary transition-colors dark:border-gray-700 dark:bg-surface-dark dark:text-white">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<article class="group cursor-pointer">
+<div class="overflow-hidden rounded-2xl mb-4">
+<div class="aspect-[4/3] w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Spring flowers" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBF3KqO0lEMpPLe25f5B1w0r9D40lp_w9TLiZyZDC2lh1Ylwkerj8gtQGjjdlRPZ6oPTeoNsIn3ZDnDraHRidmWVzY430zDaExsr3OUbVCWq_e_IrXGIbAf365mnT0cUU2KY-FrbMLQFStTnXUPXzm4mEW5yemR8N7uDyI6cIpBbAMkX45MhmjIZGg7HDVD4FTIhKsmHKxkWkyhbNDkvmGXKrMe2QfKNDKnntyHRqQOsUVYbCF8ctRwhA-U2LyCU7zOn68eFTX5Y0M");'></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-text-secondary">
+<span class="text-primary">Wellness</span>
+<span class="size-1 rounded-full bg-slate-300"></span>
+<span>5 min read</span>
+</div>
+<h3 class="font-serif text-2xl font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">Managing Seasonal Allergies Effectively</h3>
+<p class="text-text-secondary dark:text-gray-400 line-clamp-2">Learn how to handle the changing seasons effectively with our comprehensive guide.</p>
+</div>
+</article>
+<article class="group cursor-pointer">
+<div class="overflow-hidden rounded-2xl mb-4">
+<div class="aspect-[4/3] w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Telehealth tablet" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCN4PBAp32PIF84ymnS-sl5Lst8JflK_vH20GymlsC-QaLGHF36djlUNxkngOqVjyzJLEp4mymhCTJMn0yapPucLQtuE_xE2kIqzip3LMyUP9LnmxR1wwZhhiWbMdJffugnOF5wc93V7UgYV7jOxRvYMCFQHC6he-w_yot6sNpyxmc33pf4s6mIue1fbmEfGbByPLlEb4wp-GZQ8GWY4-J14SrACmRf0H1zbNS7Ggvi7cn21a_7GsXEWmGxAOabyHqohdwJBx11nzo");'></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-text-secondary">
+<span class="text-primary">Technology</span>
+<span class="size-1 rounded-full bg-slate-300"></span>
+<span>3 min read</span>
+</div>
+<h3 class="font-serif text-2xl font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">The Future of Telehealth and Virtual Care</h3>
+<p class="text-text-secondary dark:text-gray-400 line-clamp-2">Virtual care is changing the landscape of medicine, making it easier than ever to see a specialist.</p>
+</div>
+</article>
+<article class="group cursor-pointer hidden lg:block">
+<div class="overflow-hidden rounded-2xl mb-4">
+<div class="aspect-[4/3] w-full bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="Stethoscope heart" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuArJ0YY_X_cPVp1BxrnmwtXtChQCfXxg1hLqmXH78z6oOoDViFbD2WJven9VPnwHVHdB7hdAzhs_rlysLm4-kJg5U9hp4mLhBcAf9UFY1ISRSaNjD0DejTlVY1DyWZXbTZ4EO6P5D5PHfzX6N0b1ITtbpXjpVwiNnPb5oakzV57zqsNzziqzcveGyVu7jvmdfN6-1RDaVveQ7yvm3ul1eJEwlWiDw9ug0JOQXdEY__8oME6FB_WuN7pO2ijqV73EkLzrW4wFR-wo9U");'></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-3 text-xs font-bold uppercase tracking-wider text-text-secondary">
+<span class="text-primary">Cardiology</span>
+<span class="size-1 rounded-full bg-slate-300"></span>
+<span>7 min read</span>
+</div>
+<h3 class="font-serif text-2xl font-bold leading-tight text-text-main dark:text-white group-hover:text-primary transition-colors">Heart Health Basics for Longevity</h3>
+<p class="text-text-secondary dark:text-gray-400 line-clamp-2">Simple steps for a healthier, longer life. Understand the vital signs.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="border-t border-slate-200 bg-white/50 py-12 dark:border-gray-800 dark:bg-background-dark/50">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<p class="mb-8 text-center text-xs font-bold uppercase tracking-widest text-text-secondary/70">Accredited by Leading Health Organizations</p>
+<div class="flex flex-wrap items-center justify-center gap-12 opacity-50 grayscale transition-opacity hover:opacity-100 lg:gap-24">
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">local_pharmacy</span>
+<span class="font-bold text-xl font-serif">MediCert</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">health_and_safety</span>
+<span class="font-bold text-xl font-serif">SafeCare</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">emergency</span>
+<span class="font-bold text-xl font-serif">GlobalHealth</span>
+</div>
+<div class="flex items-center gap-2 group">
+<span class="material-symbols-outlined text-4xl group-hover:text-primary transition-colors">award_star</span>
+<span class="font-bold text-xl font-serif">TopHospital</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-light border-t border-slate-200 pt-20 pb-12 dark:bg-surface-dark dark:border-gray-800 relative z-10">
+<div class="mx-auto max-w-[1400px] px-6 lg:px-12">
+<div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">local_hospital</span>
+<span class="text-xl font-serif font-bold text-text-main dark:text-white">Sano<span class="italic font-normal">Care</span></span>
+</div>
+<p class="text-sm leading-relaxed text-text-secondary dark:text-gray-400">
+                        Providing world-class healthcare with a personal touch. We believe in a future where health is accessible, personalized, and proactive.
+                    </p>
+<div class="flex gap-4">
+<a class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-text-secondary hover:bg-primary hover:text-white transition-all dark:bg-white/5 dark:text-gray-400" href="#"><span class="material-symbols-outlined text-lg">social_leaderboard</span></a>
+<a class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-text-secondary hover:bg-primary hover:text-white transition-all dark:bg-white/5 dark:text-gray-400" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+<a class="flex size-10 items-center justify-center rounded-full bg-slate-100 text-text-secondary hover:bg-primary hover:text-white transition-all dark:bg-white/5 dark:text-gray-400" href="#"><span class="material-symbols-outlined text-lg">mail</span></a>
+</div>
+</div>
+<div>
+<h4 class="mb-6 text-sm font-bold uppercase tracking-widest text-text-main dark:text-white">Departments</h4>
+<ul class="flex flex-col gap-3 text-sm text-text-secondary dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Primary Care</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cardiology Center</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Pediatrics</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Neurology &amp; Stroke</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Orthopedics</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-6 text-sm font-bold uppercase tracking-widest text-text-main dark:text-white">Patient Resources</h4>
+<ul class="flex flex-col gap-3 text-sm text-text-secondary dark:text-gray-400">
+<li><a class="hover:text-primary transition-colors" href="#">Patient Portal Login</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Book Appointment</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Insurance Accepted</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Telehealth Services</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Visitor Policy</a></li>
+</ul>
+</div>
+<div>
+<h4 class="mb-6 text-sm font-bold uppercase tracking-widest text-text-main dark:text-white">Get in Touch</h4>
+<ul class="flex flex-col gap-4 text-sm text-text-secondary dark:text-gray-400">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5">location_on</span>
+<span>123 Healthcare Ave, <br/>Medical District, NY 10001</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">call</span>
+<span>+1 (555) 123-4567</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">email</span>
+<span>care@sanocare.com</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-20 flex flex-col items-center justify-between gap-6 border-t border-slate-100 pt-8 text-sm text-text-secondary dark:border-gray-800 dark:text-gray-500 md:flex-row">
+<p>© 2024 Sano Care. All rights reserved.</p>
+<div class="flex gap-8">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Sitemap</a>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

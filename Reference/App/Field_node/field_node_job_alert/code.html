@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>High-Urgency Dispatch Alert | The Clinical Atelier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#c6e9e9",
+              "surface-container-highest": "#e0e3e5",
+              "on-secondary-fixed-variant": "#2c4c4c",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9fb",
+              "primary-fixed-dim": "#96ccff",
+              "tertiary-container": "#976c37",
+              "tertiary-fixed": "#ffddb9",
+              "outline": "#71787e",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#2d3133",
+              "inverse-primary": "#96ccff",
+              "secondary-fixed-dim": "#abcdcd",
+              "surface-container-low": "#f2f4f6",
+              "on-surface-variant": "#41484d",
+              "secondary-fixed": "#c6e9e9",
+              "on-primary-container": "#fdfcff",
+              "surface-variant": "#e0e3e5",
+              "outline-variant": "#c1c7cd",
+              "inverse-on-surface": "#eff1f3",
+              "on-surface": "#191c1e",
+              "surface-tint": "#206393",
+              "on-tertiary-container": "#fffbff",
+              "on-primary-fixed": "#001d32",
+              "primary": "#1c6090",
+              "surface-bright": "#f7f9fb",
+              "secondary": "#446464",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#cee5ff",
+              "on-primary-fixed-variant": "#004a75",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#2b1700",
+              "on-secondary-container": "#4a6a6a",
+              "tertiary": "#7b5421",
+              "surface-dim": "#d8dadc",
+              "on-tertiary-fixed-variant": "#633f0d",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#002020",
+              "background": "#f7f9fb",
+              "surface-container-high": "#e6e8ea",
+              "on-background": "#191c1e",
+              "tertiary-fixed-dim": "#f2bd80",
+              "surface-container": "#eceef0",
+              "on-error-container": "#93000a",
+              "primary-container": "#3c79ab"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-glass {
+            background: rgba(247, 249, 251, 0.7);
+            backdrop-filter: blur(20px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface min-h-screen">
+<!-- Top Navigation (Shell Implementation) -->
+<header class="bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-md shadow-[0_24px_24px_rgba(25,28,30,0.06)] sticky top-0 z-50 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sky-700 dark:text-sky-400" data-icon="medical_services">medical_services</span>
+<span class="text-2xl font-bold tracking-tighter text-sky-800 dark:text-sky-200 font-headline">The Clinical Atelier</span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<nav class="flex space-x-6">
+<a class="text-sky-700 dark:text-sky-400 font-bold font-label uppercase tracking-wide text-sm" href="#">Duty</a>
+<a class="text-slate-500 dark:text-slate-400 font-label uppercase tracking-wide text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded px-2 py-1" href="#">Queue</a>
+<a class="text-slate-500 dark:text-slate-400 font-label uppercase tracking-wide text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors rounded px-2 py-1" href="#">Tools</a>
+</nav>
+<div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center text-[10px] text-on-primary-container">
+<img alt="Paramedic Profile" class="h-full w-full rounded-full object-cover" data-alt="Portrait of a professional paramedic in uniform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdlThjgMAnnKdK2DcoN8xiM_7cuSQj0E-rpxF8AyRGyAIY6R9n1gpCuUAAtDlpBNuAI_yvE1BR1O_poRCFPMiBSjIMW8MUXrTRs860PCDdBDGSBdLVCW57TY2a1CZylHn7WT3fMvz3cSrBCuVWgVeui1krFCwJSATsQbqF_U2Qeu9EYhgN6e1WKL1YFE8bBM5bWIBMnNawmQSyJXLGRC8vJCDe7yoHsi8Ig6wJyqG74UOJ4JRlJXMkqOWz9x27RvcXmU6NgLS_Nuo"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas (Background behind modal) -->
+<main class="max-w-7xl mx-auto px-6 pt-12 pb-32">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Asymmetric Bento Grid Mockup -->
+<div class="md:col-span-2 space-y-8">
+<div class="bg-surface-container-low rounded-xl p-8 min-h-[300px] relative overflow-hidden">
+<h2 class="font-headline text-4xl mb-4 text-on-surface">Unit Overview</h2>
+<p class="max-w-md text-on-surface-variant">Systems operational. GPS sync active. Your shift current duration: 04h 22m.</p>
+<div class="mt-8 flex gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm w-32">
+<span class="block text-xs uppercase tracking-widest text-outline mb-1 font-label">Fuel</span>
+<span class="text-2xl font-bold text-primary">88%</span>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg shadow-sm w-32">
+<span class="block text-xs uppercase tracking-widest text-outline mb-1 font-label">Oxygen</span>
+<span class="text-2xl font-bold text-primary">Full</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="bg-surface-container rounded-xl p-6">
+<span class="material-symbols-outlined text-primary mb-4" data-icon="history">history</span>
+<h3 class="font-headline text-xl mb-2">Recent Logs</h3>
+<div class="space-y-3">
+<div class="h-2 w-full bg-outline-variant/20 rounded"></div>
+<div class="h-2 w-3/4 bg-outline-variant/20 rounded"></div>
+</div>
+</div>
+<div class="bg-secondary-container rounded-xl p-6">
+<span class="material-symbols-outlined text-on-secondary-container mb-4" data-icon="map">map</span>
+<h3 class="font-headline text-xl mb-2 text-on-secondary-container">Coverage Area</h3>
+<div class="aspect-video bg-white/30 rounded-lg"></div>
+</div>
+</div>
+</div>
+<div class="space-y-8">
+<div class="bg-surface-container-high rounded-xl p-6 border-l-4 border-primary">
+<h3 class="font-label uppercase tracking-tighter text-sm mb-4">Live Dispatch Feed</h3>
+<div class="space-y-6">
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-error mt-1.5"></div>
+<div>
+<p class="text-sm font-bold">Signal Lost - Unit 12</p>
+<p class="text-xs text-on-surface-variant">2 mins ago</p>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<div class="w-2 h-2 rounded-full bg-primary mt-1.5"></div>
+<div>
+<p class="text-sm font-bold">Shift Start - Unit 42</p>
+<p class="text-xs text-on-surface-variant">15 mins ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- HIGH-URGENCY DISPATCH ALERT MODAL -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center px-4">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-on-surface/80 backdrop-blur-sm"></div>
+<!-- Modal Container -->
+<div class="relative w-full max-w-2xl bg-surface rounded-xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<!-- Emergency Header Strip -->
+<div class="bg-error py-4 px-8 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-white animate-pulse" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<h1 class="text-white font-body font-extrabold tracking-widest text-lg">NEW DISPATCH ALERT</h1>
+</div>
+<div class="text-white/80 font-label text-xs tracking-widest">URGENCY: CRITICAL</div>
+</div>
+<div class="p-8 md:p-12">
+<!-- High-End Editorial Layout for Patient Info -->
+<div class="flex flex-col md:flex-row gap-8 items-start mb-12">
+<div class="flex-1">
+<span class="text-outline font-label uppercase tracking-widest text-xs mb-2 block">Patient Identity</span>
+<h2 class="font-headline text-5xl font-bold text-on-surface tracking-tight mb-2">Sarah Jenkins</h2>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<span class="bg-surface-container-highest px-3 py-1 rounded-full text-xs font-bold font-label">AGE: 64</span>
+<span class="bg-surface-container-highest px-3 py-1 rounded-full text-xs font-bold font-label">PRIORITY: 1</span>
+</div>
+</div>
+<div class="bg-error-container p-6 rounded-xl flex-shrink-0 w-full md:w-64 border-l-4 border-error">
+<span class="text-on-error-container font-label uppercase tracking-widest text-[10px] mb-1 block">Nature of Call</span>
+<p class="text-on-error-container font-extrabold text-2xl leading-tight">Severe Chest Pain</p>
+</div>
+</div>
+<!-- Logistics Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center gap-6">
+<div class="bg-primary/10 p-4 rounded-full">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="route">route</span>
+</div>
+<div>
+<span class="block text-outline font-label uppercase tracking-widest text-[10px]">Distance</span>
+<span class="text-3xl font-bold text-on-surface">2.4 km</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-lg flex items-center gap-6">
+<div class="bg-primary/10 p-4 rounded-full">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="timer">timer</span>
+</div>
+<div>
+<span class="block text-outline font-label uppercase tracking-widest text-[10px]">Est. Arrival</span>
+<span class="text-3xl font-bold text-on-surface">6 mins</span>
+</div>
+</div>
+</div>
+<!-- Interaction Actions -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary font-bold py-6 rounded-lg text-xl tracking-wide flex justify-center items-center gap-3 active:scale-[0.98] transition-all shadow-lg">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                        Accept Dispatch
+                    </button>
+<button class="w-full bg-surface-container-highest text-on-surface-variant font-bold py-5 rounded-lg text-lg tracking-wide hover:bg-surface-container-high active:scale-[0.98] transition-all">
+                        Pass / Reassign
+                    </button>
+</div>
+<p class="text-center mt-6 text-outline font-label text-[10px] uppercase tracking-[0.2em]">Automatic re-assignment in 45 seconds</p>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full bg-slate-50/70 dark:bg-slate-900/70 backdrop-blur-md flex justify-around items-center px-4 pb-safe h-20 z-50 shadow-2xl">
+<div class="flex flex-col items-center justify-center bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-100 rounded-lg px-6 py-2 transition-all">
+<span class="material-symbols-outlined text-2xl" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-bold text-[11px] uppercase tracking-widest font-label mt-1">Duty</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-2 hover:text-sky-600 dark:hover:text-sky-300">
+<span class="material-symbols-outlined text-2xl" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="font-bold text-[11px] uppercase tracking-widest font-label mt-1">Queue</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-2 hover:text-sky-600 dark:hover:text-sky-300">
+<span class="material-symbols-outlined text-2xl" data-icon="construction">construction</span>
+<span class="font-bold text-[11px] uppercase tracking-widest font-label mt-1">Tools</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 px-6 py-2 hover:text-sky-600 dark:hover:text-sky-300">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+<span class="font-bold text-[11px] uppercase tracking-widest font-label mt-1">Profile</span>
+</div>
+</nav>
+<!-- Side Drawer (System Status) Implementation -->
+<div class="hidden xl:flex fixed right-0 top-0 h-full w-80 bg-slate-50 dark:bg-slate-900 z-[60] flex-col p-6 shadow-2xl border-l border-slate-200/15 transition-transform duration-300">
+<div class="mb-10 flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Medic Unit 42" class="w-full h-full object-cover" data-alt="Icon of an ambulance emergency vehicle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXKjqvhONp7HjQvrg6SYVSg38TVUC_JX2Dv_HDqARTs6WUpTN866vkJBSCCneFhYffcioHk2v_TbGEwNAkdSVtP6v6oOHuDGEU9Kx6XAKoNk-jRJ9mxoq3_-uHnMR1z9bkWl07-bDfq17WWEAj7dznCGdtxKq3sdlTXC6C1czqk-Q9T_-838vlK_KTGD1Yi1e8fo0w0xzofEsmdSJIVrodR9x-gbregXGS7cQNeJaNCbBEosk-ZC5lAgLTMzhbkbPUbWJJT__xTsY"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface">Unit 42 - On Duty</h4>
+<p class="text-xs text-on-surface-variant">Paramedic Alpha</p>
+<p class="text-[10px] text-outline mt-1">Shift: 08:00 - 20:00</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="text-sky-700 font-bold border-r-4 border-sky-700 bg-sky-50 dark:bg-sky-900/20 p-4 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="font-label text-xs uppercase tracking-widest">System Status: Online</span>
+</div>
+<div class="text-slate-600 dark:text-slate-400 p-4 flex items-center gap-3 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label text-xs uppercase tracking-widest">Active Dispatch</span>
+</div>
+</div>
+<div class="mt-auto pt-6 border-t border-outline-variant/15">
+<div class="bg-surface-container-low p-4 rounded-lg">
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline mb-2">Network Latency</p>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1 bg-primary rounded-full"></div>
+<span class="text-xs font-bold text-primary">12ms</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

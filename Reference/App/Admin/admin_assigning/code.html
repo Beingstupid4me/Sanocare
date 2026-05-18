@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sano Command Center - Roster Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700;900&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#abcdcd",
+              "secondary-fixed": "#c6e9e9",
+              "tertiary-fixed": "#ffddb9",
+              "on-secondary-fixed-variant": "#2c4c4c",
+              "primary": "#1c6090",
+              "background": "#f7f9fb",
+              "inverse-on-surface": "#eff1f3",
+              "primary-container": "#3c79ab",
+              "on-secondary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d8dadc",
+              "on-background": "#191c1e",
+              "outline": "#71787e",
+              "on-primary-fixed": "#001d32",
+              "on-primary-container": "#fdfcff",
+              "surface-container-low": "#f2f4f6",
+              "surface-bright": "#f7f9fb",
+              "primary-fixed-dim": "#96ccff",
+              "on-primary": "#ffffff",
+              "surface-variant": "#e0e3e5",
+              "primary-fixed": "#cee5ff",
+              "on-surface": "#191c1e",
+              "secondary": "#446464",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#c6e9e9",
+              "on-secondary-container": "#4a6a6a",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#004a75",
+              "on-tertiary-fixed-variant": "#633f0d",
+              "tertiary-fixed-dim": "#f2bd80",
+              "surface-container-high": "#e6e8ea",
+              "surface-container": "#eceef0",
+              "error": "#ba1a1a",
+              "surface-container-highest": "#e0e3e5",
+              "error-container": "#ffdad6",
+              "surface-tint": "#206393",
+              "on-secondary-fixed": "#002020",
+              "outline-variant": "#c1c7cd",
+              "on-surface-variant": "#41484d",
+              "tertiary-container": "#976c37",
+              "on-tertiary-fixed": "#2b1700",
+              "on-error-container": "#93000a",
+              "on-error": "#ffffff",
+              "tertiary": "#7b5421",
+              "on-tertiary-container": "#fffbff",
+              "surface": "#f7f9fb",
+              "inverse-primary": "#96ccff"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-fixed-dim">
+<!-- TopNavBar -->
+<header class="bg-white/70 backdrop-blur-md font-['Noto_Serif'] antialiased tracking-tight docked full-width top-0 z-50 shadow-[0_24px_24px_rgba(25,28,30,0.06)] flex justify-between items-center w-full px-12 py-4">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-slate-900">Sano Command Center</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:text-slate-900 transition-colors duration-300" href="#">Heatmap</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors duration-300" href="#">Operations</a>
+<a class="text-[#5D8AA8] border-b-2 border-[#5D8AA8] pb-1 font-bold" href="#">Roster</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors duration-300" href="#">Analytics</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-50/50 rounded-full cursor-pointer transition-colors duration-300" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-slate-50/50 rounded-full cursor-pointer transition-colors duration-300" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-primary/10">
+<img class="w-full h-full object-cover" data-alt="Administrator Profile Professional Portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOzFZZKNIUqq7lg1UnDgg7RJDe-fKr2_hfzTE-Y11r0871Kfvrsm-3ZosIZmBHHMtdugJ8epLeTIhq_i531sxSvIP49DV9KBbavyHJAHvnUGf7sQcTCOgbOkga6IpAIKksfWYBZuP4c16eovasQEIEy29XqnrIlH-RH74mOoR2z-tHTbJsekVBfbza2PZVzVoN_ebERkiTbpIShpllkN5k1DW0ah8041lDHoTuPxuJuNCJXCTEPWw7XwZGtTXFBYaI-3IXO6__o9s"/>
+</div>
+</div>
+</header>
+<div class="flex h-[calc(100vh-72px)] overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-slate-50 font-['Manrope'] text-sm font-medium docked left-0 h-screen w-64 flex flex-col h-full py-8 px-4 gap-4 hidden lg:flex">
+<div class="px-2 mb-4">
+<h1 class="font-['Noto_Serif'] text-lg font-black text-[#5D8AA8]">Command Center</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline">Clinical Atelier v1.0</p>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:pl-2 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span>Heatmap</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:pl-2 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span>Operations</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-[#5D8AA8] shadow-sm rounded-md hover:pl-2 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Roster</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:pl-2 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+<div class="flex flex-col gap-1 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:pl-2 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 hover:bg-slate-100 hover:pl-2 transition-all duration-200 rounded-md" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Logs</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-grow overflow-hidden flex flex-col md:flex-row p-6 gap-6 relative">
+<!-- Left Side: Shift Timeline -->
+<section class="flex-grow flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 flex justify-between items-end border-b border-outline-variant/15">
+<div>
+<h2 class="font-headline text-2xl font-bold text-on-surface">Shift Intelligence</h2>
+<p class="font-body text-sm text-on-surface-variant">Real-time capacity and temporal deployment</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-lowest text-on-surface text-xs font-bold rounded-md hover:bg-surface-bright transition-colors shadow-sm">DAY</button>
+<button class="px-4 py-2 bg-primary text-on-primary text-xs font-bold rounded-md shadow-sm">WEEK</button>
+</div>
+</div>
+<div class="flex-grow overflow-auto p-6 no-scrollbar">
+<div class="min-w-[800px]">
+<!-- Timeline Header -->
+<div class="grid grid-cols-12 gap-4 mb-8 text-[10px] font-bold text-outline tracking-widest uppercase">
+<div class="col-span-2">PERSONNEL</div>
+<div class="col-span-10 grid grid-cols-10 text-center">
+<div>08:00</div><div>10:00</div><div>12:00</div><div>14:00</div><div>16:00</div><div>18:00</div><div>20:00</div><div>22:00</div><div>00:00</div><div>02:00</div>
+</div>
+</div>
+<!-- Timeline Rows -->
+<div class="space-y-6">
+<!-- Row 1 -->
+<div class="grid grid-cols-12 items-center gap-4 group">
+<div class="col-span-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300"></div>
+<span class="text-sm font-semibold">Dr. Aris V.</span>
+</div>
+<div class="col-span-10 relative h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute left-[10%] w-[60%] h-full bg-primary-container/40 rounded-full ring-1 ring-primary/20"></div>
+<div class="absolute left-[15%] w-[5%] h-full bg-error rounded-full" title="Critical Case"></div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 items-center gap-4 group">
+<div class="col-span-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300"></div>
+<span class="text-sm font-semibold">Elena Thorne</span>
+</div>
+<div class="col-span-10 relative h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute left-[20%] w-[50%] h-full bg-primary-container/40 rounded-full ring-1 ring-primary/20"></div>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 items-center gap-4 group">
+<div class="col-span-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300"></div>
+<span class="text-sm font-semibold">Marcus Wright</span>
+</div>
+<div class="col-span-10 relative h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute left-[0%] w-[40%] h-full bg-primary-container/40 rounded-full ring-1 ring-primary/20"></div>
+<div class="absolute left-[60%] w-[30%] h-full bg-primary-container/40 rounded-full ring-1 ring-primary/20"></div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 items-center gap-4 group">
+<div class="col-span-2 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-300"></div>
+<span class="text-sm font-semibold">Sarah Chen</span>
+</div>
+<div class="col-span-10 relative h-3 bg-surface-container-high rounded-full overflow-hidden">
+<div class="absolute left-[40%] w-[50%] h-full bg-primary-container/40 rounded-full ring-1 ring-primary/20"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Side: Medic List -->
+<section class="w-full md:w-96 flex flex-col bg-surface-container-low rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant/15">
+<h2 class="font-headline text-xl font-bold text-on-surface">Personnel Metrics</h2>
+<p class="font-body text-xs text-on-surface-variant">Live performance &amp; availability</p>
+</div>
+<div class="flex-grow overflow-y-auto p-4 space-y-4 no-scrollbar">
+<!-- Medic Card -->
+<div class="p-4 bg-surface-container-lowest rounded-lg group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Male physician headshot profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFnqOmAKD4eaZe3Q1ti-VD5rCr7pixPpHN2RzKV07uVdm6s9wf_tYPxNndqoauVUUIUVBtkfkPVsH11OtWx-62gNX8dj75mseJzUTP3APqxBkQBJ8iqPK549t8jQ7PXoAcX_TsFPrwXuR48uSl6cpN7DdZkKx4k-5knwRD-1TUwtsJnJOc0SShzVSesMyFaGyTugXdTweXe1A79hVaFifiacJGSXb5mtCXAz_cQykZ5JD23BivwvTLBI-XlIAUYPQnb-dXrW72NTw"/>
+<div>
+<h4 class="font-bold text-sm">Dr. Aris Valerius</h4>
+<span class="text-[10px] font-bold text-primary uppercase">Senior Medic</span>
+</div>
+</div>
+<span class="flex items-center gap-1 text-[10px] font-bold text-error bg-error-container px-2 py-1 rounded-full">
+<span class="w-1 h-1 bg-error rounded-full"></span> BUSY
+                            </span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 border-t border-surface-container-low">
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">142</div>
+<div class="text-[10px] text-outline uppercase">Calls</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">4.92</div>
+<div class="text-[10px] text-outline uppercase">Rating</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">8m</div>
+<div class="text-[10px] text-outline uppercase">Avg ETA</div>
+</div>
+</div>
+</div>
+<!-- Medic Card -->
+<div class="p-4 bg-surface-container-lowest rounded-lg group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Female healthcare professional portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCaEbAZ1Y5WbLGKXGLQlnkqSw9Pn8xqqDOEKBySlFqdgwg5k_swUEloDfTH3Ri379dr0lKfihQToNH6xrqmWX-8OIglhkFo4saSaqn9Q85RIIyOzxWNXQ6YComXCHERlpBR9RCUVRq-T8UIFYQyFFxD1HLxAtmzlODbkQiGGi97xixoDJUjKU5vuoG0eOOrdh0a-EZ8bz2ZFGANGg8cBCjZRg_slpB2zgs8hHjgAzR45XMIPj49Zfgu7ltz6h9MzmPAyOw1R4yYndc"/>
+<div>
+<h4 class="font-bold text-sm">Elena Thorne</h4>
+<span class="text-[10px] font-bold text-secondary uppercase">Field Operative</span>
+</div>
+</div>
+<span class="flex items-center gap-1 text-[10px] font-bold text-on-secondary-container bg-secondary-container px-2 py-1 rounded-full">
+<span class="w-1 h-1 bg-secondary rounded-full"></span> IDLE
+                            </span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 border-t border-surface-container-low">
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">89</div>
+<div class="text-[10px] text-outline uppercase">Calls</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">4.88</div>
+<div class="text-[10px] text-outline uppercase">Rating</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">12m</div>
+<div class="text-[10px] text-outline uppercase">Avg ETA</div>
+</div>
+</div>
+</div>
+<!-- Medic Card -->
+<div class="p-4 bg-surface-container-lowest rounded-lg group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start mb-3">
+<div class="flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Male medic in scrubs looking serious" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF2yDP-dmdrIN6cSxP7-wC_0yD9iy55vUhA4RFdE5am7Xls3Gwz44g7aTAmBu9qcuXwhI0nVxk78rrdADdbfY6NCiRrA9sJZSS25JZam42jTEWPxGFUXuhjBJg3ANWohiLY5jXX916nipaLr_KiZfoHgsawhZkWkR6sYY-z4y1DtnckcZCgK3sQikjHvSKzFHFKPnuDAX4G7hTbzHcQK02j5CbgUfLV5R29zXrc2_3riWTY9Mjd0tXEv829vU_OJDbbQXpywRl3kU"/>
+<div>
+<h4 class="font-bold text-sm">Marcus Wright</h4>
+<span class="text-[10px] font-bold text-secondary uppercase">EMT Specialist</span>
+</div>
+</div>
+<span class="flex items-center gap-1 text-[10px] font-bold text-on-secondary-container bg-secondary-container px-2 py-1 rounded-full">
+<span class="w-1 h-1 bg-secondary rounded-full"></span> IDLE
+                            </span>
+</div>
+<div class="grid grid-cols-3 gap-2 py-3 border-t border-surface-container-low">
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">215</div>
+<div class="text-[10px] text-outline uppercase">Calls</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">4.75</div>
+<div class="text-[10px] text-outline uppercase">Rating</div>
+</div>
+<div class="text-center">
+<div class="text-xs font-bold text-on-surface">6m</div>
+<div class="text-[10px] text-outline uppercase">Avg ETA</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Force Assign Modal Overlay -->
+<div class="absolute inset-0 bg-on-background/10 backdrop-blur-sm flex items-center justify-center z-[100] p-6">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl shadow-[0_24px_48px_rgba(25,28,30,0.12)] overflow-hidden">
+<div class="p-8 border-b border-surface-container-low">
+<div class="flex items-center gap-2 text-error mb-2">
+<span class="material-symbols-outlined" data-icon="warning">warning</span>
+<span class="text-[10px] font-black uppercase tracking-widest">Immediate Action Required</span>
+</div>
+<h3 class="font-headline text-3xl font-bold leading-tight">Force Assign</h3>
+<p class="font-body text-sm text-on-surface-variant mt-2">Critical Case #8821: Acute Respiratory Distress at 42nd St. Terminal.</p>
+</div>
+<div class="p-8 space-y-4">
+<p class="text-[10px] font-bold text-outline uppercase tracking-widest">Closest Proximity Personnel</p>
+<!-- Candidate 1 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-md group hover:bg-secondary-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-white">
+<img class="w-full h-full object-cover" data-alt="Medical professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCetGSWO6ALK75T3dORTyqhu6AGovkl6KssHcmzzAEJ06qLvN8xoaqoygLqdIdGhFJiwSzlKlBkeJVCEwVMMm_wwAu0EgXEMvddP5tY12x2ZgJ0b95L60l5UnreiYS3JjWQnYVEbSuhrNchf3uPCZOk541yRwFc5GYHKWKZBAg5D7NFiXRPr9S2JNiUxMUGANESTcOl_pkQzEnDBx6W02BN7MNxYloiDd7szivVt-arikd93Px_mMHCL80XJEY5SY_s2BqWwMBRPxg"/>
+</div>
+<div>
+<h4 class="font-bold text-sm">Marcus Wright</h4>
+<p class="text-[10px] text-on-surface-variant">0.4 miles away • 3m ETA</p>
+</div>
+</div>
+<button class="px-3 py-1 bg-primary text-on-primary text-[10px] font-black rounded-md uppercase">Assign</button>
+</div>
+<!-- Candidate 2 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-md group hover:bg-secondary-container transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-white">
+<img class="w-full h-full object-cover" data-alt="Female clinical staff member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEMT7CaNvYicYrAwyUM8B2FtAVf1XeU4ld-2gFZcql-afVrMBNuJ9ki40JQlpGcS-mkRc5FUWmj9XfpZ9p1NZ9FON6Cn6rlwMAyJlIl7FysMSft5U5m5xqpnhTHmwBNBns-kK9-eUwCyL_vkdyWIU1VtfzyqM0L77Ms3r5iVx2X686rRQNdxdhup4qmQpTA20a-W_hDyAP8MiYAm1ZiHU4GXQmstiIi1OJqPOif86QPlXYt351Jm_QFvh1XQ5GADRtBfUmiHNKbyI"/>
+</div>
+<div>
+<h4 class="font-bold text-sm">Elena Thorne</h4>
+<p class="text-[10px] text-on-surface-variant">1.2 miles away • 7m ETA</p>
+</div>
+</div>
+<button class="px-3 py-1 bg-surface text-primary border border-primary/20 text-[10px] font-black rounded-md uppercase">Assign</button>
+</div>
+<!-- Candidate 3 -->
+<div class="flex items-center justify-between p-4 bg-surface-container-low rounded-md group hover:bg-secondary-container transition-colors cursor-pointer opacity-75">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden ring-2 ring-white grayscale">
+<img class="w-full h-full object-cover" data-alt="Male doctor with stethoscope" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBevnEZd9jy4MiDxL3DowvzWJycIJhpPQPSd00LmwW1e1wzFIqQpIv-6vb5SBIYEAXH95oeynbPSOdW8OffI12n3pxZC5KNc49dzKWzLG6MrR4F_WwG9f_hJcmGAr-nubeoZ-njs7zPeK5_oMSQNRuj5N9pbiddCz-RW2cm9jgrG-XsIaTH_HSPFl44v649J1nxN7dYEx2sS9KnIgNu7BAYGcSRUdi4ZkJRKzWQgMxWsQdu1d-ZnrCNt-q-6RLgXAz6uHlZtqSQ9mg"/>
+</div>
+<div>
+<h4 class="font-bold text-sm">Dr. Sarah Chen</h4>
+<p class="text-[10px] text-on-surface-variant">2.8 miles away • On Active Duty</p>
+</div>
+</div>
+<button class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-black rounded-md uppercase cursor-not-allowed">Re-Route</button>
+</div>
+</div>
+<div class="p-6 bg-surface-container-lowest flex justify-end gap-3">
+<button class="px-6 py-3 font-bold text-sm text-outline hover:text-on-surface transition-colors">Cancel</button>
+<button class="px-8 py-3 bg-on-background text-white font-bold text-sm rounded-md shadow-lg active:scale-[0.98] transition-transform">Override Protocol</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

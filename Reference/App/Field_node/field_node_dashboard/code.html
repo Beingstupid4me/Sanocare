@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Clinical Atelier - Duty Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#c6e9e9",
+              "surface-container-highest": "#e0e3e5",
+              "on-secondary-fixed-variant": "#2c4c4c",
+              "on-secondary": "#ffffff",
+              "surface": "#f7f9fb",
+              "primary-fixed-dim": "#96ccff",
+              "tertiary-container": "#976c37",
+              "tertiary-fixed": "#ffddb9",
+              "outline": "#71787e",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "inverse-surface": "#2d3133",
+              "inverse-primary": "#96ccff",
+              "secondary-fixed-dim": "#abcdcd",
+              "surface-container-low": "#f2f4f6",
+              "on-surface-variant": "#41484d",
+              "secondary-fixed": "#c6e9e9",
+              "on-primary-container": "#fdfcff",
+              "surface-variant": "#e0e3e5",
+              "outline-variant": "#c1c7cd",
+              "inverse-on-surface": "#eff1f3",
+              "on-surface": "#191c1e",
+              "surface-tint": "#206393",
+              "on-tertiary-container": "#fffbff",
+              "on-primary-fixed": "#001d32",
+              "primary": "#1c6090",
+              "surface-bright": "#f7f9fb",
+              "secondary": "#446464",
+              "surface-container-lowest": "#ffffff",
+              "primary-fixed": "#cee5ff",
+              "on-primary-fixed-variant": "#004a75",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#2b1700",
+              "on-secondary-container": "#4a6a6a",
+              "tertiary": "#7b5421",
+              "surface-dim": "#d8dadc",
+              "on-tertiary-fixed-variant": "#633f0d",
+              "error": "#ba1a1a",
+              "on-secondary-fixed": "#002020",
+              "background": "#f7f9fb",
+              "surface-container-high": "#e6e8ea",
+              "on-background": "#191c1e",
+              "tertiary-fixed-dim": "#f2bd80",
+              "surface-container": "#eceef0",
+              "on-error-container": "#93000a",
+              "primary-container": "#3c79ab"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      body { font-family: 'Manrope', sans-serif; }
+      .font-serif { font-family: 'Noto Serif', serif; }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-slate-50/70 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center px-6 py-4 w-full shadow-[0_24px_24px_rgba(25,28,30,0.06)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sky-700 text-2xl" data-icon="medical_services">medical_services</span>
+<h1 class="text-2xl font-bold tracking-tighter text-sky-800 font-serif">The Clinical Atelier</h1>
+</div>
+<div class="flex items-center gap-4">
+<!-- Offline/Sync Indicator -->
+<div class="flex items-center gap-2 bg-surface-container-high px-3 py-1 rounded-full border border-outline-variant/15">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant font-label">System Status: Online</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold overflow-hidden shadow-sm">
+<img alt="Paramedic Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a professional paramedic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnpQjivatNDLxinO_RHxj6d0Cq6VwrTnkoQmqn_UCmebPfYnaCkCUP2umGMl_Pa2eU5nq0OqEyRm_gBSZIgdIJ25C7-fggJm9VTDauP4nFpNgAtRs5ueqZbbIx8DwCMJXpJLtuqi2EoYG6hm_GrcpLhSN8bvCO_Xc6oQOHnEUriTvIbqAcJ5Imxv3xPzt19aRN-3wkhbnvmdLyKZQiMwxFzjT6MYQ_nD0ZCSCmsHHfLZ8Xpmadbh8lL9XuugCIyNdSXRFwYeZz-9Q"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 max-w-5xl mx-auto w-full px-6 py-8 pb-32">
+<!-- Duty Toggle Section -->
+<section class="mb-12">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-8">
+<div>
+<h2 class="text-4xl font-serif font-bold text-on-surface tracking-tight mb-2">Duty Dashboard</h2>
+<p class="text-on-surface-variant font-body max-w-md">Unit 42 • Paramedic Alpha • Shift: 08:00 - 20:00</p>
+</div>
+<!-- Large Duty Toggle -->
+<button class="relative w-full md:w-80 h-24 bg-surface-container-lowest rounded-xl shadow-lg flex items-center justify-between p-2 group overflow-hidden border border-outline-variant/10 active:scale-[0.98] transition-all">
+<!-- Status Indicator Background -->
+<div class="absolute inset-y-0 left-0 w-1/2 bg-emerald-500 rounded-lg flex items-center justify-center transition-all">
+<span class="text-white font-bold font-label uppercase tracking-widest">On Duty</span>
+</div>
+<div class="absolute inset-y-0 right-0 w-1/2 flex items-center justify-center">
+<span class="text-on-surface-variant font-bold font-label uppercase tracking-widest">Off Duty</span>
+</div>
+<!-- The actual sliding handle (represented visually as the active state) -->
+<div class="z-10 w-full flex justify-between px-6 pointer-events-none">
+<!-- Space for the visual switch -->
+</div>
+</button>
+</div>
+<!-- Dashboard Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/5">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="timer">timer</span>
+<div class="text-2xl font-serif font-bold">06:42:15</div>
+<div class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Active Duty Time</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/5">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="emergency_share">emergency_share</span>
+<div class="text-2xl font-serif font-bold">12</div>
+<div class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Calls Completed</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/5">
+<span class="material-symbols-outlined text-primary mb-3" data-icon="avg_pace">avg_pace</span>
+<div class="text-2xl font-serif font-bold">8.4 min</div>
+<div class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Avg. Response Time</div>
+</div>
+</div>
+</section>
+<!-- Current Queue Section -->
+<section>
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-serif font-bold text-on-surface">Current Queue</h3>
+<span class="bg-sky-100 text-sky-800 text-[10px] font-bold px-2 py-1 rounded font-label uppercase tracking-tighter">3 Active Cases</span>
+</div>
+<div class="space-y-4">
+<!-- High-Contrast Job Card: Critical -->
+<div class="group bg-surface-container-lowest p-6 rounded-xl shadow-[0_8px_16px_rgba(25,28,30,0.04)] border-l-4 border-error flex flex-col md:flex-row md:items-center justify-between gap-6 hover:shadow-md transition-shadow">
+<div class="flex gap-4 items-start">
+<div class="bg-error/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h4 class="text-lg font-bold text-on-surface">Jonathan S. Whitaker</h4>
+<span class="bg-error text-on-error text-[10px] font-bold px-2 py-0.5 rounded font-label uppercase tracking-wider">Level 1: Critical</span>
+</div>
+<p class="text-sm text-on-surface-variant font-body">Reported: Acute Chest Pain, Difficulty Breathing</p>
+<div class="flex items-center gap-4 mt-3">
+<div class="flex items-center gap-1 text-xs font-bold text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                    1.2 km Away
+                                </div>
+<div class="flex items-center gap-1 text-xs font-bold text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                    Received 4m ago
+                                </div>
+</div>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-6 py-3 rounded-md font-bold font-label uppercase tracking-widest hover:bg-primary-container transition-colors active:scale-95">
+                        Accept Dispatch
+                    </button>
+</div>
+<!-- Job Card: Moderate -->
+<div class="group bg-surface-container-lowest p-6 rounded-xl shadow-[0_8px_16px_rgba(25,28,30,0.04)] border-l-4 border-tertiary flex flex-col md:flex-row md:items-center justify-between gap-6 hover:shadow-md transition-shadow">
+<div class="flex gap-4 items-start">
+<div class="bg-tertiary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" data-icon="medical_information">medical_information</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h4 class="text-lg font-bold text-on-surface">Elena Rodriguez</h4>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-bold px-2 py-0.5 rounded font-label uppercase tracking-wider">Level 3: Urgent</span>
+</div>
+<p class="text-sm text-on-surface-variant font-body">Reported: Diabetic Ketoacidosis symptoms</p>
+<div class="flex items-center gap-4 mt-3">
+<div class="flex items-center gap-1 text-xs font-bold text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                    3.8 km Away
+                                </div>
+<div class="flex items-center gap-1 text-xs font-bold text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                    Received 12m ago
+                                </div>
+</div>
+</div>
+</div>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-3 rounded-md font-bold font-label uppercase tracking-widest hover:bg-surface-variant transition-colors">
+                        View Details
+                    </button>
+</div>
+<!-- Job Card: Low -->
+<div class="group bg-surface-container-lowest p-6 rounded-xl shadow-[0_8px_16px_rgba(25,28,30,0.04)] border-l-4 border-secondary flex flex-col md:flex-row md:items-center justify-between gap-6 hover:shadow-md transition-shadow">
+<div class="flex gap-4 items-start">
+<div class="bg-secondary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="home_health">home_health</span>
+</div>
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h4 class="text-lg font-bold text-on-surface">Marcus Chen</h4>
+<span class="bg-secondary-container text-on-secondary-container text-[10px] font-bold px-2 py-0.5 rounded font-label uppercase tracking-wider">Level 5: Routine</span>
+</div>
+<p class="text-sm text-on-surface-variant font-body">Reported: Post-op Wound Inspection</p>
+<div class="flex items-center gap-4 mt-3">
+<div class="flex items-center gap-1 text-xs font-bold text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="location_on">location_on</span>
+                                    5.5 km Away
+                                </div>
+<div class="flex items-center gap-1 text-xs font-bold text-on-surface">
+<span class="material-symbols-outlined text-sm" data-icon="schedule">schedule</span>
+                                    Scheduled 14:30
+                                </div>
+</div>
+</div>
+</div>
+<button class="bg-surface-container-high text-on-surface-variant px-6 py-3 rounded-md font-bold font-label uppercase tracking-widest hover:bg-surface-variant transition-colors">
+                        View Details
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer (System Status & Active Dispatch) -->
+<aside class="hidden xl:flex fixed right-0 top-0 h-full w-80 z-[60] flex flex-col p-6 bg-slate-50 shadow-2xl border-l border-slate-200/15">
+<div class="flex items-center gap-4 mb-10 pb-6 border-b border-outline-variant/10">
+<div class="w-12 h-12 rounded-full bg-sky-800 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="ambulance">ambulance</span>
+</div>
+<div>
+<h4 class="font-serif font-bold text-sky-800">Unit 42 - On Duty</h4>
+<p class="text-xs text-slate-500 font-label">Medic Unit 42</p>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-sky-700 font-bold border-r-4 border-sky-700 bg-sky-50" href="#">
+<span class="material-symbols-outlined" data-icon="sensors">sensors</span>
+<span class="text-sm font-label uppercase tracking-wide">System Status: Online</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-slate-600 hover:bg-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="text-sm font-label uppercase tracking-wide">Active Dispatch</span>
+</a>
+</nav>
+<div class="mt-auto bg-sky-900 text-white p-6 rounded-xl">
+<p class="text-[10px] font-label uppercase tracking-widest opacity-70 mb-2">Live Map View</p>
+<div class="aspect-video w-full rounded-lg bg-slate-700 mb-4 overflow-hidden relative">
+<img alt="Map View" class="w-full h-full object-cover grayscale opacity-50" data-alt="Simplified architectural map layout" data-location="New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCnG_4lwKA5W5KP5DKY4x0-XboQUU24GfTn2_dbhcYLmVvtKC02-76vlKdVEKBV49bmkMmmpwDyFO9WSJVb636dwdMvGwfRAs_PIMFxzg0ps_q0FcBs04dP_b2SJp--Zu9tWVpenNWHhyuGCmSLrMIg5ZJDNK0prTGH4bOAOVxuAHcmTHhMGjNajOu-R-3N_h53YN8k-Yhe1goxxBdcaX_JdGW5MWW5dkbEEDAxsvN-E18c-_l5aUyW8v94zGml1f3K4gxr827KuM"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-sky-400 text-3xl animate-pulse" data-icon="my_location">my_location</span>
+</div>
+</div>
+<p class="text-xs font-body italic text-sky-200">"Precise care, rapid response."</p>
+</div>
+</aside>
+<!-- BottomNavBar (Mobile & Tablet) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 h-20 bg-slate-50/70 backdrop-blur-md z-50 border-t border-slate-200/15 xl:hidden">
+<a class="flex flex-col items-center justify-center bg-sky-100 text-sky-800 rounded-lg px-6 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="text-[11px] font-bold uppercase tracking-widest font-label mt-1">Duty</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-sky-600 px-6 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="text-[11px] font-bold uppercase tracking-widest font-label mt-1">Queue</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-sky-600 px-6 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+<span class="text-[11px] font-bold uppercase tracking-widest font-label mt-1">Tools</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 hover:text-sky-600 px-6 py-2 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[11px] font-bold uppercase tracking-widest font-label mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

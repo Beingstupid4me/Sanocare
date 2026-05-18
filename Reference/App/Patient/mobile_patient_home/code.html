@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sano Care - Patient Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-primary-fixed-variant": "#004a75",
+                "primary-container": "#3c79ab",
+                "secondary": "#446464",
+                "primary": "#1c6090",
+                "on-primary-fixed": "#001d32",
+                "on-secondary": "#ffffff",
+                "on-secondary-container": "#4a6a6a",
+                "outline-variant": "#c1c7cd",
+                "secondary-fixed-dim": "#abcdcd",
+                "tertiary-fixed-dim": "#f2bd80",
+                "surface-container-low": "#f2f4f6",
+                "on-tertiary-fixed-variant": "#633f0d",
+                "secondary-fixed": "#c6e9e9",
+                "primary-fixed": "#cee5ff",
+                "on-error": "#ffffff",
+                "on-surface-variant": "#41484d",
+                "on-primary-container": "#fdfcff",
+                "surface-dim": "#d8dadc",
+                "surface-tint": "#206393",
+                "error-container": "#ffdad6",
+                "tertiary-fixed": "#ffddb9",
+                "surface-container-lowest": "#ffffff",
+                "outline": "#71787e",
+                "error": "#ba1a1a",
+                "surface-container-high": "#e6e8ea",
+                "tertiary": "#7b5421",
+                "surface-bright": "#f7f9fb",
+                "background": "#f7f9fb",
+                "surface-variant": "#e0e3e5",
+                "inverse-on-surface": "#eff1f3",
+                "on-secondary-fixed-variant": "#2c4c4c",
+                "on-tertiary-container": "#fffbff",
+                "inverse-surface": "#2d3133",
+                "on-background": "#191c1e",
+                "on-secondary-fixed": "#002020",
+                "secondary-container": "#c6e9e9",
+                "on-tertiary-fixed": "#2b1700",
+                "primary-fixed-dim": "#96ccff",
+                "tertiary-container": "#976c37",
+                "inverse-primary": "#96ccff",
+                "on-surface": "#191c1e",
+                "surface-container": "#eceef0",
+                "surface": "#f7f9fb",
+                "surface-container-highest": "#e0e3e5",
+                "on-primary": "#ffffff",
+                "on-tertiary": "#ffffff",
+                "on-error-container": "#93000a"
+              },
+              fontFamily: {
+                "headline": ["Noto Serif"],
+                "body": ["Manrope"],
+                "label": ["Manrope"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-border { border: none !important; }
+        .tonal-shift { background-color: var(--tw-bg-opacity); }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body antialiased">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-[0_24px_24px_-12px_rgba(25,28,30,0.06)]">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Portrait of a smiling female patient" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmg_4kcdZr3cNPHOA6214DgTFulZoQkj76BOx9ox4xawYl5_l426VnZFSEPrU0zqKlK5DMHl2zH-rA8EKraAnSQpmwxYW6VJ_wUHXWEQvZ1o8DWYvezUqjdei-eFcqTYTm1UleQtijbo0dve-IkjWiwuonyPVIg120r7FS6AI9j5Qb9K2mnvUnHVUyPw_JtULyWnbdM2G92V6um0D8s6M6xZQdzDTRSYENXj0NiRR1ufJX6e3Ia54ua3oQajzsxrLBKKOT6jXWzz8"/>
+</div>
+<h1 class="font-headline font-semibold tracking-tight text-slate-900 text-lg">Sano Care</h1>
+</div>
+<button class="p-2 rounded-full hover:bg-slate-100/50 transition-colors text-blue-700">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</div>
+<div class="bg-slate-100/50 h-px w-full"></div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-5xl mx-auto space-y-8">
+<!-- Dashboard Title -->
+<section class="mb-2">
+<h2 class="font-headline text-4xl md:text-5xl font-bold text-on-surface tracking-tight mb-2">Patient Dashboard</h2>
+<p class="text-on-surface-variant font-medium">Welcome back, Sarah. Your care is our priority.</p>
+</section>
+<!-- Active State: Doctor Tracking Card -->
+<section class="relative group overflow-hidden rounded-3xl bg-surface-container-low transition-all duration-300">
+<div class="grid md:grid-cols-2 min-h-[400px]">
+<!-- Info Side -->
+<div class="p-8 flex flex-col justify-between bg-surface-container-lowest">
+<div class="space-y-6">
+<div class="flex items-center gap-3">
+<span class="flex h-3 w-3 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label text-sm font-bold uppercase tracking-widest text-primary">In Transit</span>
+</div>
+<div>
+<h3 class="font-headline text-3xl font-bold text-on-surface mb-2 leading-tight">Doctor is 12 mins away</h3>
+<p class="text-on-surface-variant text-lg">Dr. Elena Rodriguez is approaching your location for your scheduled homecare session.</p>
+</div>
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low">
+<div class="w-12 h-12 rounded-xl bg-slate-200 overflow-hidden">
+<img alt="Dr. Rodriguez" class="w-full h-full object-cover" data-alt="Female doctor in professional medical attire" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDynbNmNe3ME_rcA-jw0xGYeeh7NOk7r5XVpXy9FgPTZvZL-VAE7aHGIdGQT30GJCTrHlADEjSsMHF5eJptk5REqWPYUEMSCLo7ORYevQFy8szi6aNpmnuG8GRYXdU-O8M72F9g1D-3PvDWRHwqf96TNZUVX1dEnmf3uL8dSHg65Uw7WEYeArvDUTphrU0Ttu2ZAf9YmX_pImJl8iE13LafLNhYJvlDmh9ypctPXH9hrTTJDUkQK9JZ-jmSJs_dWBG3AK40b3_H1YU"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Dr. Elena Rodriguez</p>
+<p class="text-sm text-on-surface-variant">General Practitioner • ID 8829</p>
+</div>
+</div>
+</div>
+<div class="flex gap-3 pt-6">
+<button class="flex-1 bg-primary text-on-primary font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+                            Contact
+                        </button>
+<button class="flex-1 bg-surface-container-highest text-on-surface font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                            Details
+                        </button>
+</div>
+</div>
+<!-- Map Side -->
+<div class="relative h-[300px] md:h-full bg-slate-200">
+<img alt="Location Map" class="w-full h-full object-cover" data-alt="Aerial view map with a medical route highlight" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEF1sGRG8JGyZTzBmXXA9quJ2sYERNMV53_XX_2OVrhNb1mo9FX0zBtfb3Y-e48rxhPWnJfY3Zy9C6DibSx6I8BcMY-anOGStPOpcnxZfF_B04J_XRDPr_gHqNwe1Jk4s0MglfQ_pHweuXieUo_4RQsHfuA_Is8Iw_clxOxWkE_zUmmXvLnIHC25xjGlG2gUrHttJALvMSdXn5gogw3QchE-xfLOY3a0r9XRCbn30AiIfq1sLHtIyKqW2O0YsYQ1Dc87VbuGzqzV4"/>
+<div class="absolute inset-0 bg-primary/10 pointer-events-none"></div>
+<!-- Marker Overlay -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
+<div class="bg-primary text-on-primary p-3 rounded-full shadow-xl">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+</div>
+<div class="mt-2 bg-white px-3 py-1 rounded-full shadow-md text-xs font-bold text-on-surface">DR. RODRIGUEZ</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Idle State: Quick Actions (Bento Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<button class="flex flex-col items-start p-8 rounded-3xl bg-primary text-on-primary hover:scale-[1.02] transition-transform text-left group">
+<div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center mb-10 group-hover:bg-white/30 transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="home_health">home_health</span>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-2">Book Homecare</h4>
+<p class="text-on-primary/80 font-medium">Request a physician visit to your residence.</p>
+</button>
+<button class="flex flex-col items-start p-8 rounded-3xl bg-secondary-container text-on-secondary-container hover:scale-[1.02] transition-transform text-left group">
+<div class="w-14 h-14 rounded-2xl bg-white/50 flex items-center justify-center mb-10 group-hover:bg-white/80 transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="video_chat">video_chat</span>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-2">Teleconsultation</h4>
+<p class="text-on-secondary-container/80 font-medium">Instant video call with available specialists.</p>
+</button>
+<button class="flex flex-col items-start p-8 rounded-3xl bg-surface-container-high text-on-surface hover:scale-[1.02] transition-transform text-left group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest flex items-center justify-center mb-10 group-hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-3xl" data-icon="description">description</span>
+</div>
+<h4 class="font-headline text-2xl font-bold mb-2">View Records</h4>
+<p class="text-on-surface-variant font-medium">Access your lab results and medical history.</p>
+</button>
+</section>
+<!-- Secondary Content: Health Vitals (Asymmetric Layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
+<div class="lg:col-span-3 space-y-6">
+<div class="flex justify-between items-end mb-2">
+<h3 class="font-headline text-2xl font-bold">Health Snapshot</h3>
+<span class="text-sm font-bold text-primary cursor-pointer hover:underline">Full Analytics</span>
+</div>
+<div class="bg-surface-container-low rounded-3xl p-8">
+<div class="flex justify-between items-start mb-12">
+<div>
+<p class="text-on-surface-variant font-bold uppercase tracking-widest text-xs mb-1">Resting Heart Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="text-5xl font-bold text-on-surface">72</span>
+<span class="text-on-surface-variant font-bold">BPM</span>
+</div>
+</div>
+<div class="text-right">
+<span class="inline-flex items-center gap-1 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">
+<span class="material-symbols-outlined text-xs" data-icon="trending_down">trending_down</span>
+                                -4% from last week
+                            </span>
+</div>
+</div>
+<!-- Minimalist Chart Placeholder -->
+<div class="h-32 flex items-end gap-2 px-2">
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[60%] hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[45%] hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[75%] hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[55%] hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary rounded-t-lg h-[85%]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[50%] hover:bg-primary/40 transition-colors"></div>
+<div class="flex-1 bg-primary/20 rounded-t-lg h-[65%] hover:bg-primary/40 transition-colors"></div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-2 space-y-6">
+<h3 class="font-headline text-2xl font-bold mb-2">Upcoming</h3>
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm flex gap-4 items-center">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-fixed flex flex-col items-center justify-center text-on-tertiary-fixed">
+<span class="text-xs font-bold">OCT</span>
+<span class="text-xl font-black">24</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Dermatology Scan</p>
+<p class="text-sm text-on-surface-variant">Central Clinic • 10:30 AM</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-3xl shadow-sm flex gap-4 items-center opacity-60">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex flex-col items-center justify-center text-on-surface-variant">
+<span class="text-xs font-bold">NOV</span>
+<span class="text-xl font-black">02</span>
+</div>
+<div>
+<p class="font-bold text-on-surface">Routine Blood Test</p>
+<p class="text-sm text-on-surface-variant">Sano Labs • 08:15 AM</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- NavigationDrawer (Sync Status) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 rounded-full px-6 py-2 bg-slate-900/90 backdrop-blur-md shadow-xl flex items-center justify-center gap-3 z-50 pointer-events-none">
+<div class="text-green-400 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_done">cloud_done</span>
+<span class="font-label text-xs font-bold">Online</span>
+</div>
+<div class="w-px h-3 bg-slate-700"></div>
+<div class="text-slate-300 flex items-center gap-2">
+<span class="font-label text-xs font-bold">Sync Status</span>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-3xl bg-white/70 backdrop-blur-xl shadow-[0_-8px_24px_rgba(25,28,30,0.04)]">
+<div class="flex justify-around items-center px-4 pt-3 pb-8 w-full">
+<a class="flex flex-col items-center justify-center text-blue-600 font-bold bg-blue-50/50 rounded-xl px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Tracking</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Records</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 hover:text-blue-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label text-[11px] font-medium tracking-wide uppercase mt-1">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

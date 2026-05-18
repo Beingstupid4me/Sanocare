@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sano Care Medic App - Clinical Execution</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#c6e9e9",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-secondary-fixed-variant": "#2c4c4c",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "primary-fixed-dim": "#96ccff",
+                        "tertiary-container": "#976c37",
+                        "tertiary-fixed": "#ffddb9",
+                        "outline": "#71787e",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#2d3133",
+                        "inverse-primary": "#96ccff",
+                        "secondary-fixed-dim": "#abcdcd",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface-variant": "#41484d",
+                        "secondary-fixed": "#c6e9e9",
+                        "on-primary-container": "#fdfcff",
+                        "surface-variant": "#e0e3e5",
+                        "outline-variant": "#c1c7cd",
+                        "inverse-on-surface": "#eff1f3",
+                        "on-surface": "#191c1e",
+                        "surface-tint": "#206393",
+                        "on-tertiary-container": "#fffbff",
+                        "on-primary-fixed": "#001d32",
+                        "primary": "#1c6090",
+                        "surface-bright": "#f7f9fb",
+                        "secondary": "#446464",
+                        "surface-container-lowest": "#ffffff",
+                        "primary-fixed": "#cee5ff",
+                        "on-primary-fixed-variant": "#004a75",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#2b1700",
+                        "on-secondary-container": "#4a6a6a",
+                        "tertiary": "#7b5421",
+                        "surface-dim": "#d8dadc",
+                        "on-tertiary-fixed-variant": "#633f0d",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#002020",
+                        "background": "#f7f9fb",
+                        "surface-container-high": "#e6e8ea",
+                        "on-background": "#191c1e",
+                        "tertiary-fixed-dim": "#f2bd80",
+                        "surface-container": "#eceef0",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#3c79ab"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+        h1, h2, h3 {
+            font-family: 'Noto Serif', serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-slate-50/70 backdrop-blur-md text-sky-700 docked full-width top-0 sticky z-50 shadow-[0_24px_24px_rgba(25,28,30,0.06)] flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-sky-800" data-icon="medical_services">medical_services</span>
+<span class="text-2xl font-bold tracking-tighter text-sky-800">The Clinical Atelier</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-6 mr-6">
+<span class="text-sky-700 font-bold cursor-pointer">Duty</span>
+<span class="text-slate-500 hover:bg-slate-100 transition-colors px-2 py-1 rounded cursor-pointer">Queue</span>
+<span class="text-slate-500 hover:bg-slate-100 transition-colors px-2 py-1 rounded cursor-pointer">Tools</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img alt="Paramedic Profile" data-alt="Close up of a paramedic avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcuDF5dyR8piF2INQfGlxf7ILLcr7uu7S-wC-4gMamWLXdX1YoQK8hWPZfFUgmTffe4jieL8v1PAYWFfTSFhwg-fwYzYDZ8_TxYYN0o6oCZ9H2EjVNF6tHL1VKMfMkZpnWsfvxUMzBewCEaeCTzciqs_mJaKMb2ACa52wauzWbJzFvxQ4USkuR75fBQJP0YzF4Ua0rgnq734J74_ffTF_7iMqutQWBN0if2w7WyPPTn8zE2imFEESbBTfxosYAV97rBAH1XUqOIjE"/>
+</div>
+</div>
+</header>
+<div class="bg-slate-200/50 h-[2px] w-full"></div>
+<main class="max-w-4xl mx-auto px-6 pt-12">
+<!-- Status Header -->
+<div class="flex items-center justify-between mb-8">
+<div>
+<span class="font-label text-xs uppercase tracking-widest text-primary mb-1 block">Patient Encounter</span>
+<h1 class="text-4xl font-bold text-on-surface">Unit 42 - Clinical Entry</h1>
+</div>
+<div class="flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full border border-outline-variant/15">
+<span class="material-symbols-outlined text-sm" data-icon="cloud_off">cloud_off</span>
+<span class="font-label text-[11px] font-bold uppercase tracking-widest">Offline Mode Active</span>
+</div>
+</div>
+<!-- Stepper Component -->
+<div class="grid grid-cols-3 gap-1 mb-12">
+<div class="h-1.5 bg-primary rounded-l-full"></div>
+<div class="h-1.5 bg-surface-container-highest"></div>
+<div class="h-1.5 bg-surface-container-highest rounded-r-full"></div>
+<div class="col-span-3 flex justify-between mt-3">
+<span class="font-label text-[10px] font-extrabold text-primary uppercase tracking-widest">01 Vitals</span>
+<span class="font-label text-[10px] font-medium text-outline uppercase tracking-widest">02 Treatment</span>
+<span class="font-label text-[10px] font-medium text-outline uppercase tracking-widest">03 Summary</span>
+</div>
+</div>
+<!-- Vitals Form Grid -->
+<section class="space-y-12">
+<div class="flex flex-col gap-2">
+<h2 class="text-3xl font-headline italic">Vital Signs Capture</h2>
+<p class="text-on-surface-variant font-body max-w-xl">Precision data entry for high-stakes environments. Fields are optimized for tactile feedback and visibility.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<!-- Blood Pressure (Asymmetric Bento Style) -->
+<div class="md:col-span-2 bg-surface-container-low rounded-xl p-8 transition-all hover:bg-surface-container-lowest hover:shadow-[0_24px_24px_rgba(25,28,30,0.06)] group">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="monitor_heart">monitor_heart</span>
+<h3 class="font-label text-sm uppercase tracking-widest font-bold">Blood Pressure</h3>
+</div>
+<div class="flex flex-col md:flex-row items-end gap-6">
+<div class="flex-1 w-full">
+<label class="block font-label text-[11px] uppercase tracking-wider text-outline mb-2 ml-1">Systolic (mmHg)</label>
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-transparent focus:ring-0 focus:border-primary text-5xl font-bold py-6 px-4 rounded-lg transition-colors" placeholder="120" type="number"/>
+</div>
+<div class="text-4xl text-outline-variant font-light hidden md:block pb-6">/</div>
+<div class="flex-1 w-full">
+<label class="block font-label text-[11px] uppercase tracking-wider text-outline mb-2 ml-1">Diastolic (mmHg)</label>
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-transparent focus:ring-0 focus:border-primary text-5xl font-bold py-6 px-4 rounded-lg transition-colors" placeholder="80" type="number"/>
+</div>
+</div>
+</div>
+<!-- Temperature -->
+<div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-lowest transition-all group">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="thermostat">thermostat</span>
+<h3 class="font-label text-sm uppercase tracking-widest font-bold">Body Temp</h3>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-transparent focus:ring-0 focus:border-primary text-5xl font-bold py-6 px-4 rounded-lg transition-colors" placeholder="36.6" step="0.1" type="number"/>
+<span class="absolute right-6 top-1/2 -translate-y-1/2 text-2xl font-light text-outline-variant">°C</span>
+</div>
+</div>
+<!-- SpO2 -->
+<div class="bg-surface-container-low rounded-xl p-8 hover:bg-surface-container-lowest transition-all group">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" data-icon="air">air</span>
+<h3 class="font-label text-sm uppercase tracking-widest font-bold">SpO2</h3>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-container-highest border-none border-b-2 border-transparent focus:ring-0 focus:border-primary text-5xl font-bold py-6 px-4 rounded-lg transition-colors" placeholder="98" type="number"/>
+<span class="absolute right-6 top-1/2 -translate-y-1/2 text-2xl font-light text-outline-variant">%</span>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col md:flex-row items-center justify-between pt-8 gap-6 border-t border-outline-variant/15">
+<div class="flex items-center gap-4">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<p class="font-body text-sm text-on-surface-variant italic">Data will be cached locally and synced upon reconnection.</p>
+</div>
+<button class="w-full md:w-auto bg-primary hover:bg-primary-container text-on-primary font-bold px-12 py-5 rounded-md transition-all active:scale-[0.98] shadow-lg flex items-center justify-center gap-3">
+<span>Next: Treatment</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+</main>
+<!-- Call Doctor FAB -->
+<button class="fixed bottom-24 right-6 md:right-12 bg-error text-on-error w-16 h-16 rounded-full flex items-center justify-center shadow-2xl z-[70] hover:scale-110 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl filled-icon" data-icon="call" style="font-variation-settings: 'FILL' 1;">call</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-safe h-20 bg-slate-50/70 backdrop-blur-md z-50 border-t border-slate-200/15 shadow-2xl">
+<div class="flex flex-col items-center justify-center bg-sky-100 text-sky-800 rounded-lg px-6 py-2 transition-all">
+<span class="material-symbols-outlined filled-icon" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+<span class="font-label font-bold text-[11px] uppercase tracking-widest mt-1">Duty</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-sky-600 px-6 py-2">
+<span class="material-symbols-outlined" data-icon="format_list_bulleted">format_list_bulleted</span>
+<span class="font-label font-bold text-[11px] uppercase tracking-widest mt-1">Queue</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-sky-600 px-6 py-2">
+<span class="material-symbols-outlined" data-icon="construction">construction</span>
+<span class="font-label font-bold text-[11px] uppercase tracking-widest mt-1">Tools</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 hover:text-sky-600 px-6 py-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label font-bold text-[11px] uppercase tracking-widest mt-1">Profile</span>
+</div>
+</nav>
+<!-- Navigation Drawer (Side Toggle Mockup for Desktop) -->
+<aside class="hidden lg:flex fixed right-0 top-24 h-fit w-80 z-[60] flex flex-col p-6 bg-slate-50 border-l border-slate-200/15 rounded-l-2xl shadow-2xl">
+<div class="flex items-center gap-4 mb-8">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<img alt="Medic Unit 42" data-alt="Icon of an ambulance for unit identification" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYa7Bp_O7vJttwLD4F4p2PtHIfnJy5WaAi0Zn88nzXFb-2n9fPWLDXB3aO_LxcUZI0wbWr3lqrrHnanQpd0o2PJlBDDJe6EaeZt5MQHqltrTqu5X5dwm5-d-kAFXcODNe983grtM4xRQAPGAcmI9vKfIPrxdvF7JLdPpQHLJ0PWnBmtG_NQSXBrEXBuF63eQYNTfBhjZB7UMLr_32BXzcaeVGvkQwHwWN45f6F5ePKkgim63qFIoarevFjTH2hpoWlt7Yb2uSDKU4"/>
+</div>
+<div>
+<h4 class="font-headline font-bold text-sky-800">Unit 42 - On Duty</h4>
+<p class="font-label text-[10px] uppercase tracking-widest text-outline">Paramedic Alpha</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-4 rounded-lg bg-sky-50 border-r-4 border-sky-700">
+<span class="material-symbols-outlined text-sky-700" data-icon="sensors">sensors</span>
+<span class="font-label text-xs font-bold uppercase tracking-wide text-sky-700">System Status: Online</span>
+</div>
+<div class="flex items-center gap-3 p-4 rounded-lg text-slate-600 hover:bg-slate-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label text-xs font-bold uppercase tracking-wide">Active Dispatch</span>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-slate-200/50">
+<div class="flex justify-between items-center text-[10px] uppercase tracking-tighter text-outline mb-2">
+<span>Shift Duration</span>
+<span>82% Complete</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+<p class="mt-3 font-body text-[11px] text-on-surface-variant font-medium">Shift: 08:00 - 20:00</p>
+</div>
+</aside>
+</body></html>

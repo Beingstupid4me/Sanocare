@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Identity Gate | Sano Care</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#004a75",
+              "primary-container": "#3c79ab",
+              "secondary": "#446464",
+              "primary": "#1c6090",
+              "on-primary-fixed": "#001d32",
+              "on-secondary": "#ffffff",
+              "on-secondary-container": "#4a6a6a",
+              "outline-variant": "#c1c7cd",
+              "secondary-fixed-dim": "#abcdcd",
+              "tertiary-fixed-dim": "#f2bd80",
+              "surface-container-low": "#f2f4f6",
+              "on-tertiary-fixed-variant": "#633f0d",
+              "secondary-fixed": "#c6e9e9",
+              "primary-fixed": "#cee5ff",
+              "on-error": "#ffffff",
+              "on-surface-variant": "#41484d",
+              "on-primary-container": "#fdfcff",
+              "surface-dim": "#d8dadc",
+              "surface-tint": "#206393",
+              "error-container": "#ffdad6",
+              "tertiary-fixed": "#ffddb9",
+              "surface-container-lowest": "#ffffff",
+              "outline": "#71787e",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e6e8ea",
+              "tertiary": "#7b5421",
+              "surface-bright": "#f7f9fb",
+              "background": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "inverse-on-surface": "#eff1f3",
+              "on-secondary-fixed-variant": "#2c4c4c",
+              "on-tertiary-container": "#fffbff",
+              "inverse-surface": "#2d3133",
+              "on-background": "#191c1e",
+              "on-secondary-fixed": "#002020",
+              "secondary-container": "#c6e9e9",
+              "on-tertiary-fixed": "#2b1700",
+              "primary-fixed-dim": "#96ccff",
+              "tertiary-container": "#976c37",
+              "inverse-primary": "#96ccff",
+              "on-surface": "#191c1e",
+              "surface-container": "#eceef0",
+              "surface": "#f7f9fb",
+              "surface-container-highest": "#e0e3e5",
+              "on-primary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Manrope"],
+              "label": ["Manrope"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(247, 249, 251, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface antialiased min-h-screen flex flex-col items-center justify-center p-6 md:p-12 overflow-x-hidden">
+<!-- Hero Backdrop Shape -->
+<div class="fixed top-[-10%] right-[-5%] w-[600px] h-[600px] bg-primary-fixed/30 rounded-full blur-[120px] -z-10"></div>
+<div class="fixed bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-secondary-fixed/20 rounded-full blur-[100px] -z-10"></div>
+<main class="w-full max-w-xl flex flex-col items-start gap-12">
+<!-- Branding Header -->
+<header class="w-full flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-on-primary text-3xl">medical_services</span>
+</div>
+<span class="font-headline text-2xl font-bold italic tracking-tighter text-primary">Sano Care</span>
+</div>
+<div class="mt-8">
+<h1 class="font-headline text-5xl md:text-6xl font-bold text-on-surface tracking-tight leading-tight">Identity Gate</h1>
+<p class="text-on-surface-variant text-lg md:text-xl mt-4 max-w-md font-body">Secure access to your personalized clinical atelier. Your health data, guarded with precision.</p>
+</div>
+</header>
+<!-- Dynamic Interaction Area -->
+<section class="w-full space-y-10">
+<!-- Phone Number Step (Current Active Task) -->
+<div class="space-y-6">
+<div class="flex flex-col gap-2">
+<label class="font-label text-sm font-semibold uppercase tracking-widest text-on-surface-variant px-1">Mobile Identity</label>
+<div class="relative group">
+<input class="w-full bg-surface-container-highest border-none h-16 px-6 text-xl font-body rounded-xl focus:ring-0 focus:border-none peer outline-none" placeholder="+1 (555) 000-0000" type="tel"/>
+<!-- Borderless card focus state indicated by 2px primary underline -->
+<div class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary transition-all duration-300 peer-focus:w-full"></div>
+<div class="absolute right-6 top-1/2 -translate-y-1/2 text-primary opacity-0 group-focus-within:opacity-100 transition-opacity">
+<span class="material-symbols-outlined">fingerprint</span>
+</div>
+</div>
+</div>
+<!-- Secondary Actions / Privacy Note -->
+<div class="bg-surface-container-low p-6 rounded-xl flex items-start gap-4">
+<span class="material-symbols-outlined text-primary-container">verified_user</span>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                        By proceeding, you authorize Sano Care to send a secure OTP for verification. Standard rates may apply for international patients.
+                    </p>
+</div>
+</div>
+<!-- CTA Container -->
+<div class="flex flex-col sm:flex-row items-center gap-4 w-full">
+<button class="w-full sm:w-auto px-10 h-16 bg-primary text-on-primary font-bold rounded-xl shadow-2xl shadow-primary/20 hover:scale-[1.02] transition-transform flex items-center justify-center gap-3">
+<span>Generate Access Code</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<button class="w-full sm:w-auto px-8 h-16 bg-surface-container-low text-on-surface-variant font-semibold rounded-xl hover:bg-surface-container-high transition-colors">
+                    Emergency Access
+                </button>
+</div>
+</section>
+<!-- Footer / Support -->
+<footer class="w-full pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-6">
+<a class="font-label text-xs font-bold text-outline hover:text-primary transition-colors tracking-wider uppercase" href="#">Privacy Architecture</a>
+<a class="font-label text-xs font-bold text-outline hover:text-primary transition-colors tracking-wider uppercase" href="#">Clinical Standards</a>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="font-label text-xs font-medium">System Status:</span>
+<div class="flex items-center gap-1.5 bg-secondary-fixed/30 px-3 py-1 rounded-full">
+<span class="w-1.5 h-1.5 bg-secondary rounded-full"></span>
+<span class="font-label text-[10px] font-bold uppercase tracking-tighter text-on-secondary-fixed-variant">Encrypted &amp; Online</span>
+</div>
+</div>
+</footer>
+</main>
+<!-- Visual Overlap Decoration -->
+<div class="hidden lg:block fixed top-1/2 right-[5%] -translate-y-1/2 w-[340px] h-[520px] bg-surface-container-lowest rounded-3xl shadow-[0_40px_80px_-20px_rgba(25,28,30,0.08)] overflow-hidden border border-outline-variant/10">
+<div class="w-full h-48 bg-gradient-to-br from-primary to-primary-container relative">
+<img class="w-full h-full object-cover mix-blend-overlay opacity-60" data-alt="Microscopic view of cellular structures high end medical" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaqdfJuR6HpXmRCrE6z9y7LYKotvWf1Lxlhg-_lBKKrFiXs-N6l8ykaLTOKGktubZx_HFZXUNz_iq9r5p4DKh-MsTI9Yw0CH_Iri0t-faskigv2_E-FzVysBLZT71Rv2dH-3xABwo7DyxBse3nUrYIwGo_6TP__aebNND1vMkJZSUyzw4uItGvqNgjYhcWk_Uij5O62LYk01QyD01K7dAJIooNvWosQ_GtQ9-j2JssOjkBq3F6yJe0cOPDNCZZCmSAhUWDNysU-18"/>
+<div class="absolute inset-0 p-8 flex flex-col justify-end">
+<span class="text-on-primary-container font-headline text-2xl font-bold">Empathetic Care.</span>
+</div>
+</div>
+<div class="p-8 space-y-6">
+<div class="flex items-center gap-3">
+<div class="w-2 h-12 bg-tertiary-fixed rounded-full"></div>
+<div>
+<p class="text-[10px] font-bold uppercase tracking-widest text-outline">New Feature</p>
+<p class="font-headline font-bold text-on-surface leading-tight">Telemedicine 2.0</p>
+</div>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Our new encrypted video consultations are now active for all boutique clinics. Experience medical precision from anywhere.</p>
+<div class="flex gap-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">videocam</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-xs">history_edu</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>
